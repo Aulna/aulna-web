@@ -3,281 +3,281 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aulna: your home, all in one place</title>
-<meta name="description" content="Aulna keeps track of the calendar, the shopping list, dinners and routines for the whole household.">
-<meta property="og:title" content="Aulna: your home, all in one place">
-<meta property="og:description" content="Aulna keeps track of the calendar, the shopping list, dinners and routines for the whole household.">
-<meta property="og:image" content="https://aulna.com/img/app-today.webp">
-<meta name="theme-color" content="#0B1B5E">
+<title>Aulna: Everyday life for the whole home</title>
+<meta name="description" content="Calendar, shopping list and dinners for your family. Everyone sees it at once.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aulna.com/">
+<meta property="og:title" content="Aulna: Everyday life for the whole home">
+<meta property="og:description" content="Calendar, shopping list and dinners for your family. Everyone sees it at once.">
+<meta property="og:image" content="https://aulna.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071244">
 <link rel="alternate" hreflang="nb" href="https://aulna.no/">
 <link rel="alternate" hreflang="en" href="https://aulna.com/">
 <link rel="alternate" hreflang="x-default" href="https://aulna.com/">
 <link rel="canonical" href="https://aulna.com/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" as="image" href="/img/hero-800.webp" imagesrcset="/img/hero-800.webp 800w, /img/hero-1400.webp 1400w" imagesizes="(min-width: 900px) 560px, 100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-:root{--night:#0B1B5E;--deep:#071244;--ink:#0A1130;--ink2:#424A68;--ink3:#5F6783;--ground:#F2F4FA;--strip:#E3E8F6;--chip:#E8ECF6;--line:#D2D8E7;--gold:#F5B544;--done:#1F9D6C}
+:root{--night:#0B1B5E;--deep:#071244;--ink:#0A1130;--ink2:#424A68;--ink3:#5F6783;--ground:#F4F6FB;--line:#DDE2EE;--gold:#F5B544}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:Outfit,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font-family:Outfit,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
-img{display:block;max-width:100%;height:auto}
+img,video{display:block;max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:500;font-size:17px;text-decoration:none;transition:transform .15s ease,background .15s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn-gold{background:var(--gold);color:#1B1300}
-.btn-ghost{color:#FFFFFF;border:1px solid rgba(255,255,255,.28)}
-.btn-ghost:hover{background:rgba(255,255,255,.08)}
-.btn-night{background:var(--night);color:#FFFFFF}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,181,68,.22)}
+h1,h2,.lead{text-wrap:balance}
 
-/* Toppen: mørk som i appen, med to telefoner */
-.hero{position:relative;overflow:hidden;color:#FFFFFF;background:radial-gradient(900px 520px at 82% 8%,rgba(91,123,234,.38),transparent 62%),radial-gradient(700px 520px at 8% 96%,rgba(46,78,170,.45),transparent 60%),linear-gradient(180deg,#0B1B5E 0%,#08134A 100%)}
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg,transparent,rgba(7,18,68,.35))}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:25px;letter-spacing:-.4px}
-.links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.links a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;color:rgba(255,255,255,.86)}
-.links a:hover{color:#FFFFFF;background:rgba(255,255,255,.08)}
-.links .cta{background:#FFFFFF;color:var(--night);margin-left:6px}
+/* Toppen: matbildet med to lapper fra dagen, så teksten og merket */
+.hero{position:relative;color:#FFFFFF;background:var(--deep)}
+.nav{position:absolute;z-index:5;left:0;right:0;top:0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-right:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:21px;font-weight:600;letter-spacing:-.3px}
+.logo img{width:34px;height:34px;border-radius:9px}
+.links{display:flex;align-items:center;gap:2px}
+.links a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;color:rgba(255,255,255,.88)}
+.links a:hover{background:rgba(255,255,255,.1);color:#FFFFFF}
+.links .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-left:8px;background:#FFFFFF;color:var(--night)}
 .links .cta:hover{background:#FFFFFF;color:var(--night)}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:40px 0 0}
-.hero h1{font-size:clamp(44px,6.2vw,76px);line-height:1;letter-spacing:-2px;font-weight:600}
+.links .hide{display:none}
+.photo{position:relative;height:360px;overflow:hidden}
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo::before,.photo::after{content:"";position:absolute;left:0;right:0;z-index:1}
+.photo::before{top:0;height:130px;background:linear-gradient(180deg,rgba(7,18,68,.72),transparent)}
+.photo::after{bottom:0;height:200px;background:linear-gradient(180deg,transparent,var(--deep))}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 14px 30px rgba(3,8,30,.3);line-height:1.25}
+.chip .ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.chip small{display:block;font-size:12.5px;color:var(--ink3)}
+.chip b{display:block;font-size:16px;font-weight:600}
+.c1{left:20px;bottom:80px}
+.c2{right:16px;top:96px}
+.hero-text{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px}
+.hero h1{margin-top:16px;font-size:40px;line-height:1.05;font-weight:600;letter-spacing:-1.3px}
 .hero h1 em{font-style:normal;color:var(--gold)}
-.hero .lead{margin-top:22px;font-size:20px;line-height:1.55;color:rgba(255,255,255,.78);max-width:520px;font-weight:300}
-.hero .eyebrow{color:var(--gold);margin-bottom:18px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.soon{display:flex;align-items:center;gap:10px;margin-top:18px;color:rgba(255,255,255,.82);font-size:15px}
-.soon .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,181,68,.22)}
-.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:rgba(255,255,255,.72);font-size:15px}
-.facts span{display:flex;align-items:center;gap:8px}
-.facts svg{flex-shrink:0}
-.stage{position:relative;height:640px}
-.phone{position:absolute;border-radius:46px;padding:9px;background:#0F1733;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),0 40px 80px rgba(3,8,30,.55)}
-.phone img{width:100%;height:auto;border-radius:38px}
-.phone.front{width:300px;right:6%;top:40px;z-index:2}
-.phone.back{width:270px;left:2%;top:120px;transform:rotate(-6deg);opacity:.96}
-.float{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:14px 18px 14px 14px;border-radius:20px;background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 18px 40px rgba(3,8,30,.35);font-size:15px;line-height:1.3}
-.float b{font-weight:600;display:block}
-.float small{color:var(--ink2);font-size:14px}
-.float .ic{width:40px;height:40px;border-radius:12px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.float.f1{left:-2%;top:470px}
-.float.f2{right:-1%;top:6px}
+.lead{margin-top:16px;max-width:340px;font-size:17px;font-weight:300;color:rgba(255,255,255,.8)}
+.store{display:inline-block;margin-top:24px;border-radius:9px}
+.store img{height:54px;width:auto}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:18px;font-size:14px;color:rgba(255,255,255,.74)}
+.facts span{display:inline-flex;align-items:center;gap:6px}
 
-/* Funksjonene: som guiden i appen, med telefonen som titter opp av en mørk rute */
-section{padding:110px 0}
-.head{max-width:720px;margin:0 auto 56px;text-align:center}
-.head h2{font-size:clamp(34px,4.4vw,52px);line-height:1.06;letter-spacing:-1.2px;font-weight:600}
-.head p{margin-top:16px;font-size:19px;color:var(--ink2);font-weight:300}
-.head .eyebrow{color:var(--night);margin-bottom:14px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.card{background:#FFFFFF;border:1px solid var(--line);border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
-.panel{position:relative;height:540px;overflow:hidden;background:radial-gradient(420px 260px at 50% 0%,rgba(91,123,234,.35),transparent 70%),var(--night)}
-.panel .phone{position:absolute;left:50%;top:50%;width:236px;transform:translate(-50%,-50%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),0 30px 60px rgba(3,8,30,.5)}
-.panel.wide .phone{left:42%}
-.card.span{grid-column:1/-1;flex-direction:row}
-.card.span .panel{flex:0 0 50%}
-.card.span .body{align-self:center;padding:40px 48px}
-.clip{position:absolute;z-index:2;border-radius:18px;overflow:hidden;background:#F2F4FA;box-shadow:0 24px 48px rgba(3,8,30,.45)}
-.clip img{position:absolute;max-width:none}
-.badge{position:absolute;z-index:3;left:22px;top:22px;padding:6px 12px;border-radius:999px;background:var(--gold);color:#1B1300;font-size:13px;font-weight:600;letter-spacing:.3px}
-.body{padding:30px 34px 36px}
-.body .eyebrow{color:var(--ink3);margin-bottom:10px}
-.body h3{font-size:28px;line-height:1.15;letter-spacing:-.6px;font-weight:600}
-.body p{margin-top:10px;color:var(--ink2);font-size:17px}
-.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
-.steps li{display:flex;align-items:flex-start;gap:14px;font-size:16.5px;line-height:1.4}
-.steps b{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--night);color:#FFFFFF;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:-2px}
-.more{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
-.mini{background:#FFFFFF;border:1px solid var(--line);border-radius:26px;padding:26px}
-.mini .ic{width:46px;height:46px;border-radius:14px;background:var(--chip);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.mini h3{font-size:19px;font-weight:600;letter-spacing:-.2px}
-.mini p{margin-top:6px;color:var(--ink2);font-size:15.5px}
+/* Filmen */
+.film{padding:48px 0 64px;color:#FFFFFF;background:radial-gradient(520px 420px at 100% 60%,rgba(91,123,234,.26),transparent 65%),var(--deep)}
+.film .wrap{display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.film .eyebrow{color:var(--gold)}
+.film h2{margin-top:12px;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.8px}
+.film .txt{margin-top:12px;max-width:420px;font-size:16.5px;font-weight:300;color:rgba(255,255,255,.75)}
+.player{position:relative;width:290px;aspect-ratio:9/16;flex:none;border-radius:28px;overflow:hidden;background:var(--night);box-shadow:0 40px 80px rgba(3,8,30,.55),0 0 0 1px rgba(255,255,255,.1)}
+.player video{width:100%;height:100%;object-fit:cover}
+.player .shade{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,transparent,rgba(5,12,48,.85));pointer-events:none}
+.play{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 8px;border:0;border-radius:999px;background:#FFFFFF;color:var(--night);font:500 16px/1 Outfit,system-ui,sans-serif;white-space:nowrap;box-shadow:0 14px 34px rgba(3,8,30,.45);cursor:pointer}
+.play span{width:38px;height:38px;border-radius:50%;background:var(--night);display:flex;align-items:center;justify-content:center}
+.player.on .shade,.player.on .play{display:none}
 
-/* Kom i gang */
-.start{background:#FFFFFF}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.three>div{padding:30px;border-radius:26px;background:var(--ground)}
-.three .t{display:flex;align-items:center;gap:14px}
-.three b{display:flex;flex:none;width:40px;height:40px;border-radius:50%;background:var(--night);color:#FFFFFF;align-items:center;justify-content:center;font-weight:600}
-.three h3{font-size:21px;font-weight:600}
-.three p{margin-top:12px;color:var(--ink2);font-size:16px}
-.center{text-align:center;margin-top:34px}
-.center a{font-weight:500;color:var(--night)}
+/* Funksjonene: kort man sveiper på mobil, fire i bredden på PC */
+.features{background:var(--ground);padding:64px 0 52px}
+.head{max-width:680px;margin:0 auto;padding:0 24px;text-align:center}
+.head .eyebrow{color:var(--night)}
+.head h2{margin-top:12px;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.8px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;padding:28px 24px 4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:none;width:290px;scroll-snap-align:start;background:#FFFFFF;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.panel{height:290px;padding-top:30px;overflow:hidden;display:flex;justify-content:center;background:radial-gradient(360px 240px at 50% 0%,rgba(91,123,234,.4),transparent 72%),var(--night)}
+.phone{width:196px;align-self:flex-start;padding:5px;border-radius:31px;background:#0F1733;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),0 30px 60px rgba(3,8,30,.45)}
+.phone img{width:100%;height:auto;border-radius:26px}
+.card .body{padding:20px 22px 24px}
+.card .eyebrow{color:var(--ink3)}
+.card h3{margin-top:8px;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.3px}
+.card .txt{margin-top:8px;font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:22px}
+.dots span{width:7px;height:7px;border-radius:4px;background:#C5CCDD;transition:width .2s,background .2s}
+.dots span.on{width:22px;background:var(--night)}
+.also{max-width:760px;margin:30px auto 0;padding:0 24px;text-align:center}
+.also p{font-size:14px;color:var(--ink3)}
+.also div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.also span{padding:7px 14px;border-radius:999px;background:#FFFFFF;border:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
 
-/* Premium: mørk som Premium-siden i appen */
-.premium{color:#FFFFFF;background:radial-gradient(800px 500px at 15% 0%,rgba(91,123,234,.35),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(245,181,68,.14),transparent 60%),var(--deep)}
-.premium .head h2{color:#FFFFFF}
-.premium .head p{color:rgba(255,255,255,.75)}
-.premium .head .eyebrow{color:var(--gold)}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,330px));justify-content:center;gap:18px}
-.plan{position:relative;padding:28px 28px 26px;border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
-.plan.best{background:#FFFFFF;color:var(--ink);border-color:#FFFFFF}
-.plan .tag{position:absolute;right:20px;top:-14px;padding:6px 12px;border-radius:999px;background:var(--gold);color:#1B1300;font-size:13px;font-weight:600}
-.plan h3{font-size:18px;font-weight:500}
-.plan .price{margin-top:10px;font-size:44px;line-height:1;font-weight:600;letter-spacing:-1px}
-.plan .price small{font-size:17px;font-weight:400;letter-spacing:0;opacity:.7;margin-left:4px}
-.plan p{margin-top:10px;font-size:15.5px;opacity:.78}
-.plan .price{opacity:1}
-.compare{max-width:760px;margin:44px auto 0;border-radius:28px;background:#FFFFFF;color:var(--ink);overflow:hidden}
-.compare table{width:100%;border-collapse:collapse}
-.compare th{font-size:14px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3);padding:22px 18px 14px;text-align:center}
-.compare th:first-child{text-align:left;padding-left:30px}
-.compare td{padding:16px 18px;border-top:1px solid #E2E6F0;text-align:center;font-size:16.5px}
-.compare td:first-child{text-align:left;padding-left:30px}
-.compare td.v{width:118px;font-weight:600}
-.compare .pro{background:rgba(245,181,68,.08)}
-.ok{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:var(--night)}
+/* Premium: mørkt kort med pris og hele sammenligningen */
+.premium{background:var(--ground);padding:8px 0 48px}
+.pcard{margin:0 16px;padding:34px 18px 24px;border-radius:30px;color:#FFFFFF;background:radial-gradient(420px 300px at 20% 0%,rgba(91,123,234,.4),transparent 70%),var(--night)}
+.pcard .eyebrow{color:var(--gold)}
+.pcard h2{margin-top:12px;font-size:28px;line-height:1.12;font-weight:600;letter-spacing:-.7px}
+.pcard .sub{margin-top:10px;font-size:15.5px;font-weight:300;color:rgba(255,255,255,.75)}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.price{border-radius:20px;padding:18px 16px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.price.best{background:#FFFFFF;border-color:#FFFFFF;color:var(--ink)}
+.price p{font-size:14px;opacity:.78}
+.price strong{display:block;margin-top:6px;font-size:28px;line-height:1;font-weight:600;letter-spacing:-.6px}
+.price small{display:block;margin-top:8px;font-size:13.5px;opacity:.78}
+.cmp{margin-top:22px;border-radius:22px;background:#FFFFFF;color:var(--ink);overflow:hidden}
+.cmp table{width:100%;border-collapse:collapse;font-size:14.5px}
+.cmp th{padding:16px 4px 10px;font-size:11.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);text-align:center}
+.cmp th:first-child{text-align:left;padding-left:16px}
+.cmp td{padding:11px 4px;border-top:1px solid #E6E9F2;text-align:center;line-height:1.28}
+.cmp td:first-child{text-align:left;padding-left:16px;padding-right:8px}
+.cmp td.v{width:66px;font-size:13.5px;font-weight:600}
+.cmp .pro{background:rgba(245,181,68,.10)}
+.ok{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:var(--night)}
 .ok.gold{background:var(--gold)}
-.no{color:#A9B1C6;font-size:22px;line-height:1}
-.fine{max-width:760px;margin:22px auto 0;text-align:center;font-size:14.5px;color:rgba(255,255,255,.65)}
+.no{color:#9AA3BA;font-size:20px;line-height:1}
+.fine{margin-top:18px;font-size:13.5px;color:rgba(255,255,255,.62)}
+.cap{position:absolute;left:-9999px}
 
 /* Trygt */
-.safe{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.safe div{background:#FFFFFF;border:1px solid var(--line);border-radius:26px;padding:26px}
-.safe h3{font-size:19px;font-weight:600;margin-top:14px}
-.safe p{margin-top:6px;color:var(--ink2);font-size:15.5px}
+.trust{background:var(--ground);padding:4px 0 60px}
+.trust .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:720px;margin:0 auto;padding:0 20px}
+.trust .row div{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:14px;line-height:1.3;color:var(--ink2)}
 
-.help{padding:0 0 110px}
-.helpbox{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding:40px 44px;border-radius:32px;background:var(--night);color:#FFFFFF}
-.helpbox h2{font-size:32px;font-weight:600;letter-spacing:-.6px}
-.helpbox p{margin-top:8px;color:rgba(255,255,255,.75);max-width:520px}
-footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--ink2);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
+footer{padding:56px 0 36px;color:#FFFFFF;text-align:center;background:var(--deep)}
+footer .wrap{display:flex;flex-direction:column;align-items:center}
+footer .icon{width:60px;height:60px;border-radius:16px;box-shadow:0 14px 30px rgba(3,8,30,.35)}
+footer h2{margin-top:18px;font-size:26px;line-height:1.15;font-weight:600;letter-spacing:-.5px}
+footer .sub{margin-top:8px;font-size:16px;font-weight:300;color:rgba(255,255,255,.7)}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin-top:30px}
+footer nav a{padding:10px 0;font-size:15px;text-decoration:none;color:rgba(255,255,255,.72)}
+footer nav a:hover{color:#FFFFFF}
+footer .copy{margin-top:12px;font-size:13.5px;color:rgba(255,255,255,.6)}
 
-@media (max-width:980px){
-  .hero-grid{grid-template-columns:1fr;gap:20px;padding-top:20px}
-  .stage{height:600px;max-width:460px;margin:0 auto;width:100%}
-  .cards{grid-template-columns:1fr}
-  .card.span{flex-direction:column}
-  .card.span .panel{flex:none}
-  .card.span .body{padding:30px 34px 36px}
-  .more,.safe{grid-template-columns:repeat(2,1fr)}
-  .three{grid-template-columns:1fr}
-}
-@media (max-width:640px){
-  .links a:not(.cta):not(.lang){display:none}
-  .stage{height:540px}
-  .phone.front{width:250px;right:2%}
-  .phone.back{width:220px;left:0}
-  .float.f1{left:0;top:420px}
-  .float.f2{display:none}
-  section{padding:80px 0}
-  .plans{grid-template-columns:1fr}
-  .more,.safe{grid-template-columns:1fr}
-  .body{padding:26px 24px 30px}
-  .panel{height:480px}
-  .panel .phone{width:210px}
-  .compare th:first-child,.compare td:first-child{padding-left:18px}
-  .compare td.v{width:84px;padding-left:6px;padding-right:6px;font-size:15px}
-  .compare th{padding-left:6px;padding-right:6px}
-  .helpbox{padding:32px 26px}
+@media (min-width:900px){
+  .links .hide{display:inline-block}
+  .hero{background:radial-gradient(900px 560px at 85% 10%,rgba(91,123,234,.32),transparent 62%),radial-gradient(600px 420px at 0% 55%,rgba(46,78,170,.30),transparent 60%),var(--deep)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;max-width:1180px;margin:0 auto;padding:128px 24px 88px}
+  .hero-text{order:-1;align-items:flex-start;text-align:left;padding:0}
+  .hero h1{font-size:clamp(52px,5.6vw,72px);letter-spacing:-2px}
+  .lead{max-width:500px;font-size:20px;margin-top:22px}
+  .store{margin-top:32px}
+  .facts{justify-content:flex-start;margin-top:22px;font-size:15px}
+  .photo{height:600px;border-radius:32px;overflow:visible}
+  .photo>img{border-radius:32px;box-shadow:0 40px 80px rgba(3,8,30,.5)}
+  .photo::before,.photo::after{display:none}
+  .c1{left:-32px;bottom:56px}
+  .c2{right:-24px;top:48px}
+  .film{padding:96px 0}
+  .film .wrap{flex-direction:row;justify-content:center;gap:96px;text-align:left}
+  .film .wrap>div:first-child{max-width:440px}
+  .film h2{font-size:44px;letter-spacing:-1.2px}
+  .film .txt{font-size:19px}
+  .player{width:330px}
+  .features{padding:104px 0 80px}
+  .head h2{font-size:46px;letter-spacing:-1.2px}
+  .rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1180px;margin:0 auto;padding:48px 24px 0;overflow:visible}
+  .card{width:auto}
+  .dots{display:none}
+  .premium{padding:24px 0 72px}
+  .pcard{max-width:1132px;margin:0 auto;padding:56px;display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+  .pcard h2{font-size:40px;letter-spacing:-1px}
+  .cmp{margin-top:0}
+  .cmp table{font-size:15.5px}
+  .cmp td{padding:13px 10px}
+  .cmp td.v{width:110px;font-size:14.5px;white-space:nowrap}
+  .cmp th{padding:18px 10px 12px;font-size:12px}
+  .cmp th:first-child,.cmp td:first-child{padding-left:22px}
+  .trust{padding-bottom:96px}
+  footer{padding:80px 0 44px}
+  footer h2{font-size:34px}
 }
 </style>
 </head>
 <body>
 <header class="hero" id="top">
-<div class="wrap">
 <nav class="nav" aria-label="Main menu">
-<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#FFFFFF"/><circle cx="19" cy="9" r="4" fill="#F5B544"/></svg><span>aulna</span></a>
+<div class="wrap">
+<a class="logo" href="#top"><img src="/img/icon-192.png" alt="" width="34" height="34"><span>Aulna</span></a>
 <div class="links">
-<a href="#features">Features</a>
-<a href="/how-it-works/">How it works</a>
-<a href="#premium">Premium</a>
-<a href="#help">Support</a>
-<a class="lang" href="https://aulna.no/" lang="nb">Norsk</a>
-<a class="cta" href="#download">Get Aulna</a>
+<a class="hide" href="#features">Features</a>
+<a class="hide" href="#film">The film</a>
+<a class="hide" href="#premium">Premium</a>
+<a class="hide" href="https://aulna.no/" lang="nb">Norsk</a>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.aulna.app">Get the app</a>
+</div>
 </div>
 </nav>
 <div class="hero-grid">
-<div>
-<p class="eyebrow">For the whole household</p>
-<h1>Your home,<br>all in <em>one</em> place.</h1>
-<p class="lead">The calendar, the shopping list, dinners and all the little routines. Everyone at home sees the same thing on their own phone.</p>
-<div class="ctas" id="download">
-<a class="btn btn-gold" href="https://gift.aulna.com/last-ned?fra=aulna.com">Join the waitlist</a>
-<a class="btn btn-ghost" href="#features">See what it does</a>
+<div class="photo">
+<img src="/img/hero-800.webp" srcset="/img/hero-800.webp 800w, /img/hero-1400.webp 1400w" sizes="(min-width: 900px) 560px, 100vw" alt="Tacos on the dinner table" width="1400" height="933" fetchpriority="high">
+<div class="chip c2"><div class="ic" style="background:#E3E8F6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.5 14.6c2.6-.3 4.5 1.5 5 4.9"/></svg></div><div><small>Pick up Ella · 16:00</small><b>Sara's on it</b></div></div>
+<div class="chip c1"><div class="ic" style="background:#F5B544"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11h14v2.5a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z"/><path d="M17.5 12h3M8 8c0-1 1-1.5 1-2.5M12 8c0-1 1-1.5 1-2.5"/></svg></div><div><small>Dinner tonight · 17:30</small><b>Tacos</b></div></div>
 </div>
-<p class="soon"><span class="dot" aria-hidden="true"></span>Coming soon to Android and iPhone. We’ll let you know when it’s ready.</p>
-<div class="facts"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free to start</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>One home, everyone on their own phone</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Stored in the EU</span></div>
-</div>
-<div class="stage">
-<div class="phone back"><img src="/img/app-meal.webp" alt="The meal plan in Aulna with tacos and oven-baked salmon" width="780" height="1688" loading="lazy"></div>
-<div class="phone front"><img src="/img/app-today.webp" alt="Today in Aulna with tacos for dinner" width="780" height="1688" loading="lazy"></div>
-<div class="float f1"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.1"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg></div><div><b>Added to the shopping list</b><small>Tortillas · Minced beef · Lime</small></div></div>
-<div class="float f2"><div class="ic" style="background:#E3E8F6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.5 14.6c2.6-.3 4.5 1.5 5 4.9"/></svg></div><div><b>Sara is taking it</b><small>Pick up Ella at 16:00</small></div></div>
-</div>
+<div class="hero-text">
+<p class="eyebrow" style="color:#F5B544"><span class="dot" aria-hidden="true"></span>Now on Google Play</p>
+<h1>Everyday life<br>for the whole <em>home</em>.</h1>
+<p class="lead">Calendar, shopping list and dinners for your family. Everyone sees it at once.</p>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app"><img src="/img/google-play.png" alt="Get it on Google Play" height="54"></a>
+<div class="facts"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No ads</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Stored in the EU</span></div>
 </div>
 </div>
 </header>
 
 <main>
-<section id="features">
+<section class="film" id="film">
 <div class="wrap">
-<div class="head"><p class="eyebrow">Features</p><h2>Everything you would otherwise have to remember</h2><p>What's on the fridge, in the group chat and in the head of the one person who remembers it all.</p></div>
-<div class="cards"><article class="card span"><div class="panel"><span class="badge">AI</span><div class="phone "><img src="/img/app-import.webp" alt="Aulna has read a weekly letter from school and found five events and two things to remember" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Import</p><h3>From school letter to calendar</h3><p>Take a photo of the weekly letter, the fixture list or the party invitation. Aulna finds the dates and who they are for.</p><ol class="steps"><li><b>1</b><span>Take a photo, pick a file or paste text</span></li><li><b>2</b><span>You check everything before it is added</span></li><li><b>3</b><span>Deadlines land on the to-do list</span></li></ol></div></article><article class="card"><div class="panel"><div class="phone "><img src="/img/app-calendar.webp" alt="The calendar in Aulna with upcoming events" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Calendar</p><h3>The calendar for the whole household</h3><p>All the household's events in one place, with reminders that actually arrive.</p><ol class="steps"><li><b>1</b><span>Each person has their own colour</span></li><li><b>2</b><span>Choose who drops off and picks up</span></li><li><b>3</b><span>Connect your phone's calendar, Outlook too</span></li></ol></div></article><article class="card"><div class="panel"><span class="badge">New</span><div class="phone "><img src="/img/app-family.webp" alt="The family view in Aulna with everyone&#x27;s day side by side" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Family view</p><h3>Everyone's day side by side</h3><p>See who is where, who picks up and when dinner is. Even better on a tablet.</p><ol class="steps"><li><b>1</b><span>One column for each person</span></li><li><b>2</b><span>Dinner from the meal plan at your usual time</span></li><li><b>3</b><span>A heads-up when the one picking up is busy</span></li></ol></div></article><article class="card"><div class="panel wide"><span class="badge">Premium</span><div class="phone "><img src="/img/app-meal.webp" alt="The meal plan in Aulna with tacos and oven-baked salmon" width="780" height="1688" loading="lazy"></div><div class="clip" style="width:250px;height:150px;left:calc(42% + 80px);top:150px;transform:rotate(4deg)"><img src="/img/app-list.webp" alt="" aria-hidden="true" style="width:263px;left:-7px;top:-245px"></div></div><div class="body"><p class="eyebrow">Meal plan</p><h3>The weekly menu writes the shopping list</h3><p>Plan the week's dinners in a couple of minutes.</p><ol class="steps"><li><b>1</b><span>Tap a day and pick a dinner</span></li><li><b>2</b><span>The groceries land on the shopping list by themselves</span></li><li><b>3</b><span>Fill the rest of the week with one tap</span></li></ol></div></article><article class="card"><div class="panel"><div class="phone "><img src="/img/app-list.webp" alt="The shopping list in Aulna sorted by aisle" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Shopping list</p><h3>One shopping list for the whole household</h3><p>One list for the whole household, in the same order as the store.</p><ol class="steps"><li><b>1</b><span>Write several items at once, one per line</span></li><li><b>2</b><span>The list is sorted by the store's aisles</span></li><li><b>3</b><span>What one person adds, everyone sees right away</span></li></ol></div></article><article class="card"><div class="panel"><span class="badge">New: end date</span><div class="phone "><img src="/img/app-timetable.webp" alt="Ella&#x27;s timetable in Aulna" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Timetable</p><h3>The whole week set up in two minutes</h3><p>School, nursery and regular activities, added once.</p><ol class="steps"><li><b>1</b><span>Same every week or week A and B</span></li><li><b>2</b><span>Shows in the calendar and sends reminders</span></li><li><b>3</b><span>Stops by itself when the school year ends</span></li></ol></div></article><article class="card"><div class="panel"><div class="phone "><img src="/img/app-lists.webp" alt="Lists in Aulna with the shopping list and to-do lists" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Lists</p><h3>To do, wish lists and packing lists</h3><p>Everything in its own tab, so you find it straight away.</p><ol class="steps"><li><b>1</b><span>Shared or just for you</span></li><li><b>2</b><span>Wish lists with the next birthday first</span></li><li><b>3</b><span>Packing lists from a template</span></li></ol></div></article></div>
-<div class="more"><div class="mini"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19"/></svg></div><h3>Recipes from a link</h3><p>Paste a link and the recipe is saved with ingredients and steps.</p></div><div class="mini"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H20"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H4"/></svg></div><h3>Routines and reminders</h3><p>Chores come back on their own, and you see who has done them.</p></div><div class="mini"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M5 20v-6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V20"/><path d="M5 15.5c1.3 1 2.7 1 4 0s2.7-1 4 0 2.7 1 4 0"/><path d="M12 11.5V8M12 5.5v.01"/></svg></div><h3>Birthdays and dates</h3><p>Birthdays, passports and insurance in one place.</p></div><div class="mini"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5.5-1.5S9 8 12 8zm0 0c1.5-3 5-3.5 5.5-1.5S15 8 12 8z"/></svg></div><h3>Shared wish lists</h3><p>Send a link. Anyone can see and claim a gift, no app needed.</p></div></div>
+<div><p class="eyebrow">The film</p><h2>See Aulna in 54 seconds</h2><p class="txt">An ordinary week: who's doing pickup, what's for dinner and what needs to go on the shopping list.</p></div>
+<div class="player">
+<video controls playsinline preload="none" poster="/film/poster.webp" width="720" height="1280" aria-label="See Aulna in 54 seconds"><source src="/film/aulna.mp4" type="video/mp4"></video>
+<div class="shade"></div>
+<button class="play" type="button"><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10.5-6.5z" fill="#FFFFFF"/></svg></span>Watch the film · 54 sec</button>
+</div>
 </div>
 </section>
 
-<section class="start">
-<div class="wrap">
-<div class="head"><p class="eyebrow">Get started</p><h2>Up and running in a minute</h2></div>
-<div class="three"><div><div class="t"><b>1</b><h3>Sign in and name your home</h3></div><p>Sign in with your email. You get a code, not a password.</p></div><div><div class="t"><b>2</b><h3>Bring in the others</h3></div><p>Invite your partner by email. The kids need no account.</p></div><div><div class="t"><b>3</b><h3>Add the first things</h3></div><p>Type or say anything, like “Pick up Ella at 4pm”.</p></div></div>
-<p class="center"><a href="/how-it-works/">Read how it works →</a></p>
-</div>
+<section class="features" id="features">
+<div class="head"><p class="eyebrow">What Aulna does</p><h2>Everything you'd otherwise have to remember</h2></div>
+<div class="rail"><article class="card"><div class="panel"><div class="phone"><img src="/img/app-import.webp" alt="Aulna has read a weekly letter from school and found the events" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Import</p><h3>From school letter to calendar</h3><p class="txt">Snap a photo of the letter from school. Aulna finds the dates and adds them.</p></div></article><article class="card"><div class="panel"><div class="phone"><img src="/img/app-family.webp" alt="The family view with everyone&#x27;s day side by side" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Calendar</p><h3>Everyone's day, side by side</h3><p class="txt">Everyone gets their own column, and the calendar syncs both ways with your phone.</p></div></article><article class="card"><div class="panel"><div class="phone"><img src="/img/app-list.webp" alt="The shopping list sorted by the store" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Shopping list</p><h3>The shopping list everyone carries</h3><p class="txt">Sorted by the store and updated for everyone instantly.</p></div></article><article class="card"><div class="panel"><div class="phone"><img src="/img/app-meal.webp" alt="The meal plan with tacos and oven-baked salmon" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Dinner</p><h3>Dinner, sorted</h3><p class="txt">Plan the week with your own recipes. The groceries go straight to the shopping list.</p></div></article></div>
+<div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+<div class="also"><p>Also in Aulna</p><div><span>To Do</span><span>Routines</span><span>Timetable with alternating weeks</span><span>Wish lists</span><span>Packing lists</span><span>Shared goals</span><span>Birthdays</span><span>Home screen widget</span><span>Say it or type it</span></div></div>
 </section>
 
 <section class="premium" id="premium">
-<div class="wrap">
-<div class="head"><p class="eyebrow">Aulna Premium</p><h2>The week plans itself</h2><p>AI suggests dinners for the week based on what you like, and the shopping list fills itself. One subscription covers everyone at home.</p></div>
-<div class="plans">
-<div class="plan best"><span class="tag">14 days free</span><h3>Yearly</h3><p class="price">$59.99<small>/year</small></p><p>$5 a month · save 37%</p></div>
-<div class="plan"><h3>Monthly</h3><p class="price">$7.99<small>/month</small></p><p>Pay month by month</p></div>
+<div class="pcard">
+<div>
+<p class="eyebrow">Aulna Premium</p>
+<h2>Free to use.<br>Premium gives you more.</h2>
+<p class="sub">One subscription covers the whole household.</p>
+
+<p class="fine">Bought in the app through Google Play, priced in your local currency. Cancel any time.</p>
 </div>
-<div class="compare">
+<div class="cmp">
 <table>
-<caption style="position:absolute;left:-9999px">What is included in Free and Premium</caption>
+<caption class="cap">What is included in Free and Premium</caption>
 <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
-<tbody><tr><td>Shared calendar, lists and notifications</td><td class="v"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Routines, timetable, wish lists and shared goals</td><td class="v"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Your own Today screen</td><td class="v"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Weekly dinner plan, yourself or with AI</td><td class="v"><span class="no" aria-label="Not included">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Events from photos and files</td><td class="v">3 a month</td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Recipes</td><td class="v">20</td><td class="v pro">1,000</td></tr><tr><td>Recipes from photos</td><td class="v"><span class="no" aria-label="Not included">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Food diary and calories</td><td class="v"><span class="no" aria-label="Not included">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Calendar links</td><td class="v">1</td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Themes for lists</td><td class="v"><span class="no" aria-label="Not included">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr></tbody>
+<tbody><tr><td>Shared calendar, lists and notifications</td><td class="v"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Routines, schedule, wish lists and shared goals</td><td class="v"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Your own Today screen</td><td class="v"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Weekly dinner plan with your own recipes</td><td class="v"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Suggestions and AI in the week plan</td><td class="v"><span class="no" aria-label="Not included">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Events from photos and files</td><td class="v">3 a month</td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Recipes</td><td class="v">20</td><td class="v pro">1,000</td></tr><tr><td>Recipes from photos</td><td class="v"><span class="no" aria-label="Not included">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Food diary and calories</td><td class="v"><span class="no" aria-label="Not included">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Calendar links</td><td class="v">1</td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Themes for lists</td><td class="v"><span class="no" aria-label="Not included">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr></tbody>
 </table>
 </div>
-<p class="fine">Bought in the app through Google Play or the App Store once Aulna is there. Prices in USD, your store may show local currency. Cancel any time.</p>
 </div>
 </section>
 
-<section>
-<div class="wrap">
-<div class="head"><p class="eyebrow">Privacy</p><h2>What you add is safe</h2></div>
-<div class="safe"><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5S9.6 5.8 12 3.5z"/></svg><h3>Stored in the EU</h3><p>Your data lives on servers in Stockholm.</p></div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3>Only for your household</h3><p>No one outside your home sees what you share. No ads.</p></div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.7 1.1A3.5 3.5 0 0 0 7 18.5z"/><path d="M9.5 14.5l2 2 3.5-3.5"/></svg><h3>Never lost</h3><p>Changes are kept even when you're offline, and there's a backup every day.</p></div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5l1-12.5M9.5 7V4.5h5V7"/></svg><h3>Your choice</h3><p>Delete your account in the app whenever you like.</p></div></div>
-</div>
+<section class="trust" aria-label="Privacy">
+<div class="row"><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5S9.6 5.8 12 3.5z"/></svg><span>Stored in Stockholm</span></div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><span>No ads</span></div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>We never sell data</span></div></div>
 </section>
-
-<div class="help" id="help">
-<div class="wrap">
-<div class="helpbox"><div><h2>Need help?</h2><p>Write to us and we'll reply as soon as we can. A screenshot helps if something isn't working.</p></div><a class="btn btn-gold" href="mailto:support@aulna.com">support@aulna.com</a></div>
-</div>
-</div>
 </main>
 
 <footer>
 <div class="wrap">
-<a class="logo" href="#top" style="color:#0A1130;font-size:20px"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B1B5E"/><circle cx="19" cy="9" r="4" fill="#F5B544"/></svg><span>aulna</span></a>
-<nav aria-label="Footer">
-<a href="/how-it-works/">How it works</a>
-<a href="/privacy/">Privacy</a>
-<a href="/delete-account/">Delete account</a>
-<a href="mailto:hello@aulna.com">Contact</a>
-<a href="https://aulna.no/" lang="nb">Norsk</a>
-</nav>
-<span>© 2026 Aulna · Aurna AS</span>
+<img class="icon" src="/img/icon-192.png" alt="" width="60" height="60" loading="lazy">
+<h2>Ready for calmer days at home?</h2>
+<p class="sub">Free to download on Android.</p>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app"><img src="/img/google-play.png" alt="Get it on Google Play" height="54" loading="lazy"></a>
+<nav aria-label="Footer"><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete account</a><a href="mailto:support@aulna.com">Help</a><a href="https://aulna.no/">Norsk</a></nav>
+<p class="copy">© 2026 Aulna · Aurna AS</p>
 </div>
 </footer>
+<script>
+(function(){
+  var p=document.querySelector('.player'),v=p.querySelector('video'),b=p.querySelector('.play');
+  v.controls=false;
+  b.addEventListener('click',function(){p.classList.add('on');v.controls=true;v.play();});
+  var r=document.querySelector('.rail'),d=document.querySelectorAll('.dots span');
+  r.addEventListener('scroll',function(){
+    var w=r.querySelector('.card').offsetWidth+14,i=Math.round(r.scrollLeft/w);
+    for(var j=0;j<d.length;j++){d[j].className=j===i?'on':'';}
+  },{passive:true});
+})();
+</script>
 </body>
 </html>
