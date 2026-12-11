@@ -136,19 +136,21 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 
 @media (min-width:900px){
   .links .hide{display:inline-block}
-  .hero{background:radial-gradient(900px 640px at 82% 45%,rgba(91,123,234,.13),transparent 70%),linear-gradient(180deg,#FFFFFF 0%,var(--ground) 760px)}
-  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;max-width:1180px;margin:0 auto;padding:56px 24px 96px}
+  .hero{overflow-x:clip;background:radial-gradient(900px 640px at 82% 45%,rgba(91,123,234,.13),transparent 70%),linear-gradient(180deg,#FFFFFF 0%,var(--ground) 760px)}
+  .hero-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(48px,7vw,110px);align-items:center;max-width:1180px;margin:0 auto;padding:40px clamp(24px,5vw,72px) 72px 24px}
   .hero-text{align-items:flex-start;text-align:left;padding:0}
   .hero h1{font-size:clamp(52px,5.6vw,72px);letter-spacing:-2px}
   .lead{max-width:500px;font-size:20px;margin-top:22px}
   .store{margin-top:32px}
   .facts{justify-content:flex-start;margin-top:22px;font-size:15px}
-  .stage{margin:0;padding:44px 0;border-radius:36px}
-  .player{width:320px}
+  /* Filmen fri: ingen blå flate rundt, filmen står alene og får høyde etter skjermen */
+  .stage{position:relative;margin:0;padding:0;border-radius:0;background:none;box-shadow:none}
+  .stage::before{content:"";position:absolute;left:50%;top:50%;width:760px;height:760px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(91,123,234,.30),rgba(91,123,234,.10) 55%,transparent)}
+  .player{width:auto;height:min(600px,calc(100vh - 170px));border-radius:34px;box-shadow:0 50px 100px rgba(11,27,94,.38),0 0 0 1px rgba(11,27,94,.08)}
   .features{padding:40px 0 80px}
   .head h2{font-size:46px;letter-spacing:-1.2px}
-  .rail{gap:20px;padding:48px max(24px,calc((100% - 1132px) / 2)) 8px;scroll-padding:0 max(24px,calc((100% - 1132px) / 2))}
-  .card{width:360px}
+  .rail{max-width:1180px;margin:0 auto;gap:24px;padding:48px 24px 8px;scroll-padding:0 24px}
+  .card{width:calc((100% - 48px) / 3)}
   .panel{height:380px;padding-top:36px}
   .phone{width:256px;padding:6px;border-radius:38px}
   .phone img{border-radius:32px}
@@ -156,9 +158,11 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
   .ctrl button{display:inline-flex}
   .dots{display:none}
   .premium{padding:24px 0 72px}
-  .pcard{max-width:1132px;margin:0 auto;padding:56px;display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+  .pcard{max-width:1132px;margin:0 auto;padding:64px 72px 56px;text-align:center}
+  .pcard>div:first-child{max-width:680px;margin:0 auto}
   .pcard h2{font-size:40px;letter-spacing:-1px}
-  .cmp{margin-top:0}
+  .prices{max-width:520px;margin:28px auto 0;text-align:left}
+  .cmp{max-width:880px;margin:40px auto 0;text-align:left}
   .cmp table{font-size:15.5px}
   .cmp td{padding:13px 10px}
   .cmp td.v{width:110px;font-size:14.5px;white-space:nowrap}
