@@ -25,6 +25,7 @@ h1,h2,.lead{text-wrap:balance}
 
 /* Toppen: lys med teksten først, så filmen i et lyst pastellkort */
 .hero{background:linear-gradient(180deg,#FFFFFF 0%,var(--ground) 520px)}
+.nav{position:relative;z-index:2}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-right:20px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:21px;font-weight:600;letter-spacing:-.3px;color:var(--ink)}
 .logo img{width:34px;height:34px;border-radius:9px}
@@ -142,7 +143,7 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
   .facts{justify-content:flex-start;margin-top:22px;font-size:15px}
   /* Filmen fri: ingen blå flate rundt, filmen står alene og får høyde etter skjermen */
   .stage{position:relative;margin:0;padding:0;border-radius:0;background:none;box-shadow:none}
-  .stage::before{content:"";position:absolute;left:50%;top:50%;width:760px;height:760px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(91,123,234,.30),rgba(91,123,234,.10) 55%,transparent)}
+  .stage::before{content:"";pointer-events:none;position:absolute;left:50%;top:50%;width:760px;height:760px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(91,123,234,.30),rgba(91,123,234,.10) 55%,transparent)}
   .player{width:auto;height:min(600px,calc(100vh - 170px));border-radius:34px;box-shadow:0 40px 90px rgba(59,91,219,.22),0 0 0 1px rgba(20,25,58,.06)}
   .features{padding:40px 0 80px}
   .head h2{font-size:46px;letter-spacing:-1.2px}
