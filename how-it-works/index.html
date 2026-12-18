@@ -18,11 +18,9 @@
 <link rel="canonical" href="https://aulna.com/how-it-works/">
 <link rel="icon" href="/img/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="/font/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aulna","applicationCategory":"LifestyleApplication","operatingSystem":"Android","inLanguage":"en","url":"https://aulna.com/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<style>
+<style>@font-face{font-family:Outfit;font-style:normal;font-weight:300 600;font-display:swap;src:url(/font/outfit.woff2) format('woff2')}
 :root{--night:#0B1B5E;--ink:#14193A;--ink2:#454B69;--ink3:#5C6283;--ground:#F4F6FB;--line:#DDE2EE;--gold:#F5B544;--blue:#3B5BDB;--pastel:#E4E8FF}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -88,6 +86,7 @@ h1,h2,.lead{text-wrap:balance}
 .card:nth-child(3n) .eyebrow{color:#5B41C2}
 .card h3{margin-top:8px;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.3px}
 .card .txt{margin-top:8px;font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.card .mer{display:inline-block;margin-top:6px;padding:8px 0;font-size:15.5px;font-weight:500;color:var(--blue);text-underline-offset:3px}
 .ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
 .ctrl button{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);align-items:center;justify-content:center;cursor:pointer;transition:opacity .2s}
 .ctrl button:hover{border-color:var(--ink)}
@@ -98,6 +97,7 @@ h1,h2,.lead{text-wrap:balance}
 .also{max-width:760px;margin:30px auto 0;padding:0 24px;text-align:center}
 .also p{font-size:14px;color:var(--ink3)}
 .also div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.also a{color:var(--blue);text-underline-offset:3px}
 .also span{padding:7px 14px;border-radius:999px;background:#FFFFFF;border:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
 
 /* Premium: lyst pastellkort med pris og hele sammenligningen */
@@ -375,7 +375,7 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 <div class="links">
 <a class="hide" href="/">Home</a>
 <a class="hide" href="https://aulna.no/slik-virker-det/" lang="nb">Norsk</a>
-<a class="cta" href="https://play.google.com/store/apps/details?id=com.aulna.app">Get the app</a>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.com%26utm_medium%3Dweb%26utm_campaign%3Dhow-it-works">Get the app</a>
 </div>
 </div>
 </nav>
@@ -384,7 +384,7 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 <p class="eyebrow"><span class="dot" aria-hidden="true"></span>How it works</p>
 <h1>How to get <em>everyday life</em> in order.</h1>
 <p class="lead">Download Aulna, create your household and invite the other grown-up. Then you share the same calendar, shopping list and dinner plan on both phones.</p>
-<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app"><img src="/img/google-play.png" alt="Get it on Google Play" height="54"></a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.com%26utm_medium%3Dweb%26utm_campaign%3Dhow-it-works"><img src="/img/google-play.png" alt="Get it on Google Play" height="54"></a>
 <div class="facts"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No ads</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Stored in the EU</span></div>
 </div>
 <div class="shotstage"><div class="phone"><div class="scr"><img src="/img/skjerm-idag-hel.webp" alt="The Today screen in Aulna with the next events, the shopping list and dinner" width="600" height="1292"></div></div></div>
@@ -404,7 +404,7 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 <img class="icon" src="/img/icon-192.png" alt="" width="60" height="60" loading="lazy">
 <h2>Ready for calmer days at home?</h2>
 <p class="sub">Free to download on Android.</p>
-<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app"><img src="/img/google-play.png" alt="Get it on Google Play" height="54" loading="lazy"></a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.com%26utm_medium%3Dweb%26utm_campaign%3Dhow-it-works"><img src="/img/google-play.png" alt="Get it on Google Play" height="54" loading="lazy"></a>
 <nav aria-label="Footer"><a href="/how-it-works/">How it works</a><a href="/family-calendar/">Family calendar</a><a href="/family-display-or-app/">Display or app</a><a href="/shared-shopping-list/">Shared shopping list</a><a href="/weekly-meal-plan/">Meal plan</a><a href="/wish-list/">Wish list</a><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete account</a><a href="mailto:support@aulna.com">Help</a><a href="https://aulna.no/slik-virker-det/">Norsk</a></nav>
 <p class="copy">© 2026 Aulna · Aurna AS</p>
 </div>

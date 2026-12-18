@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aulna: Everyday life for the whole home</title>
-<meta name="description" content="Calendar, shopping list and dinners for your family. Everyone sees it at once.">
+<title>Aulna: family calendar, shopping list and meal planner</title>
+<meta name="description" content="A free family app with a shared calendar, shopping list, weekly meal plan and cookbook. Everyone at home sees the same thing. No ads, on Android.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aulna.com/">
-<meta property="og:title" content="Aulna: Everyday life for the whole home">
-<meta property="og:description" content="Calendar, shopping list and dinners for your family. Everyone sees it at once.">
+<meta property="og:title" content="Aulna: family calendar, shopping list and meal planner">
+<meta property="og:description" content="A free family app with a shared calendar, shopping list, weekly meal plan and cookbook. Everyone at home sees the same thing. No ads, on Android.">
 <meta property="og:image" content="https://aulna.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4F6FB">
@@ -19,10 +19,9 @@
 <link rel="icon" href="/img/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" as="image" href="/film/poster-lys-v2.webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
-<style>
+<link rel="preload" href="/font/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aulna.com/#nettsted","name":"Aulna","url":"https://aulna.com/","inLanguage":"en","publisher":{"@id":"https://aulna.com/#aulna"}},{"@type":"Organization","@id":"https://aulna.com/#aulna","name":"Aulna","legalName":"Aurna AS","url":"https://aulna.com/","logo":"https://aulna.com/img/icon-192.png","email":"support@aulna.com","sameAs":["https://play.google.com/store/apps/details?id=com.aulna.app"]},{"@type":"SoftwareApplication","@id":"https://aulna.com/#app","name":"Aulna","description":"A free family app with a shared calendar, shopping list, weekly meal plan and cookbook. Everyone at home sees the same thing. No ads, on Android.","url":"https://aulna.com/","installUrl":"https://play.google.com/store/apps/details?id=com.aulna.app","applicationCategory":"LifestyleApplication","operatingSystem":"Android","inLanguage":"en","image":"https://aulna.com/img/og.jpg","featureList":["Today: Next event, birthdays, the shopping list and dinner. What you need today, on one screen.","Calendar: Everyone gets their own column, and the calendar syncs both ways with your phone.","Import: Snap a photo of the letter from school. Aulna finds the dates and adds them.","Dinner: Search over 450 dinners in the cookbook for free, or use your own recipes. The groceries go straight to the shopping list.","Shopping list: Updated for everyone instantly. You can also group the items by aisle.","To Do: Share out the chores at home. The ones that repeat come back on their own."],"publisher":{"@id":"https://aulna.com/#aulna"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+<style>@font-face{font-family:Outfit;font-style:normal;font-weight:300 600;font-display:swap;src:url(/font/outfit.woff2) format('woff2')}
 :root{--night:#0B1B5E;--ink:#14193A;--ink2:#454B69;--ink3:#5C6283;--ground:#F4F6FB;--line:#DDE2EE;--gold:#F5B544;--blue:#3B5BDB;--pastel:#E4E8FF}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -88,6 +87,7 @@ h1,h2,.lead{text-wrap:balance}
 .card:nth-child(3n) .eyebrow{color:#5B41C2}
 .card h3{margin-top:8px;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.3px}
 .card .txt{margin-top:8px;font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.card .mer{display:inline-block;margin-top:6px;padding:8px 0;font-size:15.5px;font-weight:500;color:var(--blue);text-underline-offset:3px}
 .ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
 .ctrl button{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);align-items:center;justify-content:center;cursor:pointer;transition:opacity .2s}
 .ctrl button:hover{border-color:var(--ink)}
@@ -98,6 +98,7 @@ h1,h2,.lead{text-wrap:balance}
 .also{max-width:760px;margin:30px auto 0;padding:0 24px;text-align:center}
 .also p{font-size:14px;color:var(--ink3)}
 .also div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.also a{color:var(--blue);text-underline-offset:3px}
 .also span{padding:7px 14px;border-radius:999px;background:#FFFFFF;border:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
 
 /* Premium: lyst pastellkort med pris og hele sammenligningen */
@@ -191,7 +192,7 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 <a class="hide" href="#film">The film</a>
 <a class="hide" href="#premium">Premium</a>
 <a class="hide" href="https://aulna.no/" lang="nb">Norsk</a>
-<a class="cta" href="https://play.google.com/store/apps/details?id=com.aulna.app">Get the app</a>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.com%26utm_medium%3Dweb%26utm_campaign%3Dforside">Get the app</a>
 </div>
 </div>
 </nav>
@@ -200,7 +201,7 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Now on Google Play</p>
 <h1>Everyday life<br>for the whole <em>home</em>.</h1>
 <p class="lead">Calendar, shopping list and dinners for your family. Everyone sees it at once.</p>
-<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app"><img src="/img/google-play.png" alt="Get it on Google Play" height="54"></a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.com%26utm_medium%3Dweb%26utm_campaign%3Dforside"><img src="/img/google-play.png" alt="Get it on Google Play" height="54"></a>
 <div class="facts"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No ads</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Stored in the EU</span></div>
 </div>
 <div class="stage" id="film">
@@ -216,9 +217,9 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 <main>
 <section class="features" id="features">
 <div class="head"><p class="eyebrow">What Aulna does</p><h2>Everything you'd otherwise have to remember</h2></div>
-<div class="rail"><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-idag.webp" alt="The Today screen with the next events, a birthday and dinner" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Today</p><h3>Your whole day in one place</h3><p class="txt">Next event, birthdays, the shopping list and dinner. What you need today, on one screen.</p></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-familie.webp" alt="The calendar with Sara&#x27;s, Jonas&#x27;s and Ella&#x27;s day side by side" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Calendar</p><h3>Everyone's day, side by side</h3><p class="txt">Everyone gets their own column, and the calendar syncs both ways with your phone.</p></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-hentinn.webp" alt="Aulna has read a weekly letter from school and found the events" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Import</p><h3>From school letter to calendar</h3><p class="txt">Snap a photo of the letter from school. Aulna finds the dates and adds them.</p></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-matplan.webp" alt="The week plan with tacos tonight and the rest of the week below" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Dinner</p><h3>Dinner, sorted</h3><p class="txt">Plan the week with your own recipes. The groceries go straight to the shopping list.</p></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-handleliste.webp" alt="The shopping list shared with the household, sorted by the store" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Shopping list</p><h3>The shopping list everyone carries</h3><p class="txt">Sorted by the store and updated for everyone instantly.</p></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-todo.webp" alt="A shared To Do with regular chores split across the family" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">To Do</p><h3>Who does what</h3><p class="txt">Share out the chores at home. The ones that repeat come back on their own.</p></div></article></div>
+<div class="rail"><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-idag.webp" alt="The Today screen with the next events, a birthday and dinner" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Today</p><h3>Your whole day in one place</h3><p class="txt">Next event, birthdays, the shopping list and dinner. What you need today, on one screen.</p><a class="mer" href="/how-it-works/">How to get started</a></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-familie.webp" alt="The calendar with Sara&#x27;s, Jonas&#x27;s and Ella&#x27;s day side by side" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Calendar</p><h3>Everyone's day, side by side</h3><p class="txt">Everyone gets their own column, and the calendar syncs both ways with your phone.</p><a class="mer" href="/family-calendar/">See the family calendar</a></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-hentinn.webp" alt="Aulna has read a weekly letter from school and found the events" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Import</p><h3>From school letter to calendar</h3><p class="txt">Snap a photo of the letter from school. Aulna finds the dates and adds them.</p><a class="mer" href="/family-calendar/">The calendars you can connect</a></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-matplan.webp" alt="The week plan with tacos tonight and the rest of the week below" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Dinner</p><h3>Dinner, sorted</h3><p class="txt">Search over 450 dinners in the cookbook for free, or use your own recipes. The groceries go straight to the shopping list.</p><a class="mer" href="/weekly-meal-plan/">See a ready-made meal plan</a></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-handleliste.webp" alt="The shopping list shared with the household, sorted by the store" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Shopping list</p><h3>The shopping list everyone carries</h3><p class="txt">Updated for everyone instantly. You can also group the items by aisle.</p><a class="mer" href="/shared-shopping-list/">See the shared shopping list</a></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-todo.webp" alt="A shared To Do with regular chores split across the family" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">To Do</p><h3>Who does what</h3><p class="txt">Share out the chores at home. The ones that repeat come back on their own.</p><a class="mer" href="/how-it-works/">See everything you get</a></div></article></div>
 <div class="ctrl"><button class="prev" type="button" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14193A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div><button class="next" type="button" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14193A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></div>
-<div class="also"><p>Also in Aulna</p><div><span>Routines</span><span>Timetable with alternating weeks</span><span>Wish lists</span><span>Packing lists</span><span>Shared goals</span><span>Birthdays</span><span>Home screen widget</span><span>Say it or type it</span></div></div>
+<div class="also"><p>Also in Aulna</p><div><span><a href="/wish-list/">Wish lists</a></span><span>Routines</span><span>Timetable with alternating weeks</span><span>Packing lists</span><span>Shared goals</span><span>Birthdays</span><span>Home screen widget</span><span>Say it or type it</span></div></div>
 </section>
 
 <section class="premium" id="premium">
@@ -250,7 +251,7 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 <img class="icon" src="/img/icon-192.png" alt="" width="60" height="60" loading="lazy">
 <h2>Ready for calmer days at home?</h2>
 <p class="sub">Free to download on Android.</p>
-<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app"><img src="/img/google-play.png" alt="Get it on Google Play" height="54" loading="lazy"></a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.com%26utm_medium%3Dweb%26utm_campaign%3Dforside"><img src="/img/google-play.png" alt="Get it on Google Play" height="54" loading="lazy"></a>
 <nav aria-label="Footer"><a href="/how-it-works/">How it works</a><a href="/family-calendar/">Family calendar</a><a href="/family-display-or-app/">Display or app</a><a href="/shared-shopping-list/">Shared shopping list</a><a href="/weekly-meal-plan/">Meal plan</a><a href="/wish-list/">Wish list</a><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete account</a><a href="mailto:support@aulna.com">Help</a><a href="https://aulna.no/">Norsk</a></nav>
 <p class="copy">© 2026 Aulna · Aurna AS</p>
 </div>
