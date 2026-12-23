@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aulna: Familienkalender, Einkaufsliste und Essensplan</title>
+<meta name="description" content="Kostenlose Familien-App mit gemeinsamem Kalender, Einkaufsliste, Essensplan und Kochbuch. Alle zu Hause sehen dasselbe. Ohne Werbung, für Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aulna.com/de/">
+<meta property="og:title" content="Aulna: Familienkalender, Einkaufsliste und Essensplan">
+<meta property="og:description" content="Kostenlose Familien-App mit gemeinsamem Kalender, Einkaufsliste, Essensplan und Kochbuch. Alle zu Hause sehen dasselbe. Ohne Werbung, für Android.">
+<meta property="og:image" content="https://aulna.com/side/de/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFE58F">
+<link rel="alternate" hreflang="nb" href="https://aulna.no/">
+<link rel="alternate" hreflang="en" href="https://aulna.com/">
+<link rel="alternate" hreflang="de" href="https://aulna.com/de/">
+<link rel="alternate" hreflang="es" href="https://aulna.com/es/">
+<link rel="alternate" hreflang="sv" href="https://aulna.com/sv/">
+<link rel="alternate" hreflang="da" href="https://aulna.com/da/">
+<link rel="alternate" hreflang="x-default" href="https://aulna.com/">
+<link rel="canonical" href="https://aulna.com/de/">
+<link rel="icon" href="/img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/font/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/familjen-700.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aulna.com/#nettsted","name":"Aulna","url":"https://aulna.com/","inLanguage":"de","publisher":{"@id":"https://aulna.com/#aulna"}},{"@type":"Organization","@id":"https://aulna.com/#aulna","name":"Aulna","legalName":"Aurna AS","url":"https://aulna.com/","logo":"https://aulna.com/img/icon-192.png","email":"support@aulna.com","sameAs":["https://play.google.com/store/apps/details?id=com.aulna.app"]},{"@type":"SoftwareApplication","@id":"https://aulna.com/de/#app","name":"Aulna","description":"Kostenlose Familien-App mit gemeinsamem Kalender, Einkaufsliste, Essensplan und Kochbuch. Alle zu Hause sehen dasselbe. Ohne Werbung, für Android.","url":"https://aulna.com/de/","installUrl":"https://play.google.com/store/apps/details?id=com.aulna.app","applicationCategory":"LifestyleApplication","operatingSystem":"Android","inLanguage":"de","image":"https://aulna.com/side/de/og.jpg","featureList":["Kalender: Wer holt ab?","Einkaufsliste: Was fehlt uns?","Elternbriefe: Was stand im Elternbrief?","Wunschlisten: Was wünscht sich Ella?","Routinen: Sind die Zähne geputzt?","Abendessen: Was gibt’s heute Abend?","Aufgaben: Wann muss die Tonne raus?","Gemeinsame Ziele: Wann ist Filmabend?","Einladungen: Wer kommt zum Geburtstag?"],"publisher":{"@id":"https://aulna.com/#aulna"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}]}</script>
+<style>
+@font-face{font-family:Outfit;font-weight:200 600;font-display:swap;src:url(/font/outfit.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(/font/familjen-700.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-weight:400;font-display:swap;src:url(/font/courier-400.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-weight:700;font-display:swap;src:url(/font/courier-700.woff2) format("woff2")}
+
+:root{--vw:1vw;--vh:1vh;--opp:0px}@supports (height:1svh){:root{--vh:1svh}}
+:root{
+  color-scheme:light;
+  --vin:#76384D;--vinm:#4A1F2E;--ink:#34141F;--smor:#FFE58F;--rosa:#F6CFD8;--salvie:#DCE7D5;--fersken:#FFD3A8;--himmel:#CDE6EE;--lilla:#E2D7F5;--krem:#FFF8EC;
+  --kant:clamp(20px,3vw,40px);--ut:cubic-bezier(.2,.9,.25,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--smor);color:var(--ink);font-family:Outfit,system-ui,sans-serif;font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body[data-side="forside-3"]{background:var(--vin)}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:10px}
+.fg{font-family:"Familjen Grotesk",Outfit,sans-serif;font-weight:700}
+.tynn{font-weight:200;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:.9}
+.in{width:100%;max-width:1280px;margin:0 auto;padding-inline:var(--kant)}
+.br{font-size:clamp(18px,1.6vw,23px);line-height:1.5;text-wrap:pretty}
+.pers{flex:none;width:var(--p,34px);height:var(--p,34px);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:600 calc(var(--p,34px)*.44)/1 Outfit,sans-serif}
+.play{display:inline-block;flex:none;border-radius:9px;transition:transform .25s var(--ut)}
+.play img{height:var(--h,58px);width:auto}
+.play:hover{transform:translateY(-2px)}
+.norsk{display:inline-flex;align-items:center;gap:9px;font-size:17px;white-space:nowrap}
+
+/* Billetten: hvitt papir med hakk og prikket linje, som i appen. */
+.bil{position:relative;display:flex;border-radius:var(--r,28px);background:#fff;-webkit-mask:radial-gradient(circle var(--n,13px) at var(--x) 0,#0000 97%,#000),radial-gradient(circle var(--n,13px) at var(--x) 100%,#0000 97%,#000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.bil::after{content:"";position:absolute;left:calc(var(--x) - 1.5px);top:calc(var(--n,13px) + 7px);bottom:calc(var(--n,13px) + 5px);border-left:3px dotted var(--pr,#BFC5D6)}
+.bilh{position:relative;border-radius:var(--r,28px);background:#fff;-webkit-mask:radial-gradient(circle var(--n,13px) at 0 var(--y),#0000 97%,#000),radial-gradient(circle var(--n,13px) at 100% var(--y),#0000 97%,#000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.bilh::after{content:"";position:absolute;top:calc(var(--y) - 1.5px);left:calc(var(--n,13px) + 9px);right:calc(var(--n,13px) + 7px);border-top:3px dotted var(--pr,#BFC5D6);pointer-events:none}
+.ring{flex:none;width:var(--q,28px);height:var(--q,28px);border-radius:50%;border:1.8px solid var(--rk,#A08D92);display:inline-flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,transform .3s var(--ut)}
+.ring svg{width:62%;height:62%;opacity:0;transform:scale(.4);transition:transform .3s var(--ut),opacity .15s}
+[aria-checked="true"] .ring{background:var(--rf,#76384D);border-color:var(--rf,#76384D)}
+[aria-checked="true"] .ring svg{opacity:1;transform:none}
+
+/* Telefonen. --b er bredden utenpå, resten følger den. */
+.tlf{--b:380px;position:relative;width:var(--b);height:calc(var(--b)*2.1143);border-radius:calc(var(--b)*.138);background:#15131a;padding:calc(var(--b)*.0357);flex:none}
+.skjerm{position:relative;height:100%;border-radius:calc(var(--b)*.1048);overflow:hidden;background:#F2F4FA}
+.oy{position:absolute;z-index:5;left:50%;top:calc(var(--b)*.031);width:calc(var(--b)*.2476);height:calc(var(--b)*.069);transform:translateX(-50%);border-radius:99px;background:#15131a}
+.lag{position:absolute;left:0;right:0;top:calc(var(--b)*.0857);bottom:0}
+.lag img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .28s}
+.lag img.vis{opacity:1}
+
+/* Knapper i scenene */
+.knapp{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;padding:0 26px;border-radius:99px;background:var(--k,var(--vinm));color:#fff;font-weight:500;font-size:18px;transition:transform .25s var(--ut),background .3s}
+.knapp:hover{transform:translateY(-2px)}
+.styr{margin-top:clamp(20px,2.4vw,30px)}
+.styr small,.liten{display:block;font-size:17px;line-height:1.45}
+.valg{display:inline-flex;gap:6px;padding:6px;border-radius:99px;background:#fff}
+.valg button{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 20px 0 7px;border-radius:99px;font-weight:500;font-size:18px;transition:background .25s}
+.valg button[aria-pressed="true"]{background:var(--vv,#F6E3E8)}
+.boble{width:fit-content;max-width:88%;background:#fff;color:var(--ink);padding:.75em 1.05em;border-radius:1.25em;border-bottom-left-radius:6px;font-size:clamp(18px,1.7vw,24px);line-height:1.35}
+.boble.ut{margin-left:auto;background:var(--vin);color:#fff;border-bottom-left-radius:1.25em;border-bottom-right-radius:6px}
+.prikker{display:inline-flex;gap:6px;align-items:center;height:1.35em}
+.prikker i{width:.42em;height:.42em;border-radius:50%;background:currentColor;opacity:.35;animation:prikk 1s infinite}
+.prikker i:nth-child(2){animation-delay:.15s}.prikker i:nth-child(3){animation-delay:.3s}
+@keyframes prikk{40%{opacity:1;transform:translateY(-3px)}}
+
+/* ------------------------------------------------ Toppen og menyen */
+.topp{position:relative;z-index:30;width:100%;max-width:1280px;margin:0 auto;padding-inline:var(--kant);height:92px;display:flex;align-items:center;gap:34px;font-size:17px;font-weight:500}
+.merke{display:flex;align-items:center;gap:12px;min-height:44px;margin-right:auto;font-size:25px;letter-spacing:-.5px}
+.topp nav{display:flex;align-items:center;gap:34px}
+.topp nav>*{min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.topp .hent{background:var(--kb);color:#fff;border-radius:99px;padding:0 22px}
+.funk svg{transition:transform .3s var(--ut)}
+.funk[aria-expanded="true"] svg{transform:rotate(180deg)}
+.burger{display:none;width:44px;height:44px;align-items:center;justify-content:flex-end}
+.burger .x,.burger[aria-expanded="true"] .strek{display:none}
+.burger[aria-expanded="true"] .x{display:block}
+.panel{position:absolute;z-index:29;left:0;right:0;top:92px;background:#FFF6DC;color:var(--vinm);box-shadow:0 40px 60px -30px rgba(74,31,46,.4);opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .22s,transform .35s var(--ut),visibility 0s .3s}
+.panel.apen{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .35s var(--ut)}
+.pker{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding-block:12px 36px}
+.pk{display:flex;flex-direction:column;transition:transform .3s var(--ut)}
+.pk:hover{transform:translateY(-5px)}
+.pk .syn{display:block;height:150px;border-radius:22px 22px 0 0;overflow:hidden;position:relative;background:var(--f)}
+.pk .navn{display:block;flex:1;position:relative;background:#fff;border-radius:0 0 22px 22px;padding:15px 18px 18px}
+.pk .navn::before{content:"";position:absolute;left:14px;right:14px;top:-1.5px;border-top:3px dotted #D9CDBB}
+.pk b{display:block;font-size:22px;letter-spacing:-.5px;line-height:1.15}
+.pk .navn span{display:block;font-size:16px;line-height:1.35;color:#6E545C;margin-top:3px}
+.pk .midt{height:100%;display:flex;align-items:center;justify-content:center}
+.panel .mlenker{display:none}
+@media (max-width:1099px){.pker{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:759px){
+  .topp{height:68px}.topp nav{display:none}.burger{display:flex}.merke{font-size:22px;gap:10px}.merke svg{width:34px;height:34px}
+  .panel{top:68px;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);box-shadow:none}
+  .pker{display:block;padding-block:0}
+  .pk{flex-direction:row;align-items:center;gap:16px;min-height:82px}.pk+.pk{border-top:2px dotted #E0D2BC}.pk:hover{transform:none}
+  .pk .syn{flex:none;width:92px;height:62px;border-radius:14px}.pk .syn>*{zoom:.46}.pk .syn>img{zoom:1}
+  .pk .navn{background:none;padding:0;border-radius:0}.pk .navn::before{display:none}
+  .panel .mlenker{display:flex;align-items:center;gap:26px;border-top:2px dotted #E0D2BC;padding-block:18px 100px;font-size:18px;font-weight:600}
+  .mlenker>*{min-height:44px;display:flex;align-items:center}
+}
+
+/* ------------------------------------------------ Forside 1 · Tirsdagen */
+.f1 h1,.f1 h2,.f1 .stor{font-family:"Familjen Grotesk",Outfit,sans-serif;font-weight:700}
+.f1topp{position:relative;background:var(--smor);color:var(--vinm);padding-bottom:clamp(48px,5.4vw,76px);--kb:var(--vin)}
+.f1hode{--s:min(15.4vw,222px);padding-top:clamp(18px,2.4vw,34px);position:relative}
+.f1 h1{font-size:var(--s);line-height:.87;letter-spacing:-.05em;margin-left:-.045em}
+.f1lead{position:absolute;left:calc(var(--kant) + var(--s)*3.1);bottom:-4px;width:calc(var(--s)*1.66)}
+.f1lead p{font-size:clamp(18px,1.5vw,21.5px);line-height:1.42;text-wrap:pretty}
+.f1lead div{margin-top:clamp(16px,1.7vw,24px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.rem{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin-top:clamp(26px,3.4vw,50px);padding:14px var(--remkant) 14px;--remkant:max(var(--kant),calc(50% - 600px));scroll-padding-left:var(--remkant)}
+.rem::-webkit-scrollbar{display:none}
+.seg{position:relative;flex:none;scroll-snap-align:start;width:clamp(178px,18.2vw,262px);height:clamp(196px,18.8vw,270px);padding:clamp(18px,1.8vw,26px);background:#fff;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s var(--ut);--n:clamp(10px,1vw,13px);-webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 97%,#000),radial-gradient(circle var(--n) at 0 100%,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 0,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 100%,#0000 97%,#000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.seg+.seg::before{content:"";position:absolute;left:-1.5px;top:22px;bottom:20px;border-left:3px dotted #C9C0B0}
+.seg .tynn{font-size:clamp(40px,3.75vw,54px)}
+.seg b{font-weight:500;font-size:clamp(18px,1.55vw,22px);line-height:1.2}
+.seg .ned{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.seg:hover{transform:translateY(-7px)}
+.rem .seg{animation:inn .9s var(--ut) backwards}.seg:nth-child(2){animation-delay:.06s}.seg:nth-child(3){animation-delay:.12s}.seg:nth-child(4){animation-delay:.18s}.seg:nth-child(n+5){animation-delay:.24s}
+@keyframes inn{from{transform:translateX(55vw)}}
+.seg:focus-visible{outline-offset:-8px;border-radius:20px}
+.seg.bilde{color:#fff;background:#4A2B22 url(/side/felles/taco-s.webp) 34% 60%/190% auto}
+.seg.bilde::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,10,14,.55),rgba(20,10,14,.06) 45%,rgba(20,10,14,.6))}
+.seg.bilde>*{position:relative;z-index:1}
+
+.tid{position:relative;background:var(--f);color:var(--k);padding:clamp(56px,8vw,80px) max(var(--kant),calc(50% - 600px)) clamp(64px,8vw,88px);display:flex;flex-direction:column;gap:clamp(34px,5vw,52px)}
+.tid h2{font-size:clamp(46px,5.3vw,76px);line-height:.98;letter-spacing:-.034em;text-wrap:balance;margin-top:clamp(18px,2vw,30px)}
+.tid .br{max-width:480px;margin-top:clamp(16px,1.7vw,24px)}
+.klokke,.ur{font-size:clamp(118px,min(14.6vw,24vh),210px);margin-left:-.04em}
+.urspor{display:none}
+.ting{width:100%;max-width:560px;margin-inline:auto}
+
+.brev{position:relative;font:400 clamp(15.5px,2.4vw,20px)/1.5 "Courier Prime",monospace;background:#FFFEFA;color:#2B2A33;padding:2.3em 2.2em 2.6em;width:min(100%,24em);margin-inline:auto;transform:rotate(-2.4deg);box-shadow:0 1px 2px rgba(40,30,20,.12),0 26px 50px -18px rgba(40,50,30,.34)}
+.brev>p{margin-top:1.1em}
+.brev .bt{margin-top:0;font-weight:700;font-size:1.7em;line-height:1.3;letter-spacing:-.5px}
+.brev .linje{position:relative}
+.brev mark{color:inherit;padding:2px 0;background:linear-gradient(#FFEC8F,#FFEC8F) 0 0/0 100% no-repeat;transition:background-size .3s}
+.brev .linje:first-of-type mark,.brev[data-trinn="1"] mark,.brev[data-trinn="2"] mark{background-size:100% 100%}
+.brev[data-trinn="0"] .forst mark{background-size:100% 100%}
+.brev[data-trinn="1"] mark{opacity:0;transition:background-size .55s calc(.35s + var(--d)*.28s) linear,opacity .25s calc(1.35s + var(--d)*.2s)}
+.brev[data-trinn="2"] mark{opacity:0}
+.brev::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.brev[data-trinn="1"]::after{animation:blits .6s}
+@keyframes blits{8%{opacity:1}30%{opacity:.85}}
+.brevstyr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px;margin-top:clamp(26px,3vh,34px)}
+.brevstyr small{min-height:1.45em}
+.funn{position:absolute;z-index:2;left:-1.1em;right:-.5em;top:50%;height:3.72em;transform:translateY(-50%) rotate(2.4deg) translateX(-18px) scale(.92);opacity:0;pointer-events:none;filter:drop-shadow(0 7px 13px rgba(35,57,44,.24));font-family:Outfit,sans-serif;font-size:1em;transition:opacity .2s,transform .3s}
+.brev:not([data-trinn="0"]) .funn{opacity:1;transform:translateY(-50%) rotate(2.4deg)}
+.brev[data-trinn="1"] .funn{transition:opacity .25s calc(1.15s + var(--d)*.2s),transform .6s calc(1.15s + var(--d)*.2s) var(--ut)}
+.funn .bil{height:100%;--x:5.4em;--n:.55em;--r:1.1em;--pr:#D8CB9C}
+.funn .bs{width:var(--x);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FFF0A6;line-height:1.1}
+.funn .bs .tynn{font-size:2.2em;font-weight:300}
+.funn small{font-size:.8em;color:#4B5B50}
+.funn .bh{flex:1;min-width:0;padding:0 1.1em;display:flex;align-items:center;justify-content:space-between;gap:.6em;line-height:1.3}
+.funn b{display:block;font-weight:600;font-size:1.12em;color:#23392C}
+.funn .hk{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:#2F7A55;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.3);transition:opacity .2s calc(var(--d)*.12s),transform .45s calc(var(--d)*.12s) var(--ut)}
+.funn .hk svg{width:64%;height:64%}
+.brev[data-trinn="2"] .hk{opacity:1;transform:none}
+
+.prat{display:flex;flex-direction:column;gap:14px}
+.onsker{--y:clamp(122px,21vw,172px);--n:11px;--r:24px}
+.tre{height:var(--y);padding:clamp(14px,2vw,22px) clamp(14px,2vw,22px) 12px;display:flex;gap:clamp(8px,1vw,12px)}
+.onske{position:relative;flex:1;border-radius:16px;background:var(--f);display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ut),box-shadow .2s}
+.onske:hover{transform:translateY(-3px)}
+.onske>svg{max-width:78%}
+.onske .hk svg{width:20px;height:20px}
+.onske[aria-pressed="true"]{box-shadow:inset 0 0 0 3px #2F7A55}
+.onske .hk{position:absolute;right:-6px;top:-6px;width:30px;height:30px;border-radius:50%;background:#2F7A55;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.3);transition:opacity .15s,transform .4s var(--ut)}
+.onske[aria-pressed="true"] .hk{opacity:1;transform:none}
+.onsker .under{padding:clamp(14px,1.6vw,20px) clamp(18px,2vw,26px) clamp(16px,1.8vw,22px)}
+.onsker b{font-weight:600;font-size:clamp(19px,1.75vw,24px)}
+.onsker .under span{display:block;font-size:17px;color:#4B4550}
+.inn{display:flex;align-items:flex-end;gap:12px;margin-top:8px}
+.inn .pers{background:#fff!important}
+
+.tid .tlf{--b:min(330px,82vw);margin-inline:auto}
+.pek{position:absolute;z-index:4;width:14%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;border:3px solid var(--vin)}
+.pek.na{animation:pek 1.1s 2}
+@keyframes pek{0%{opacity:0;scale:1.7}35%{opacity:1;scale:1}75%{opacity:1;scale:1}100%{opacity:0;scale:1.15}}
+
+.lapp{width:100%;--y:clamp(74px,8vw,92px);--pr:#D9C6BC;max-width:490px;margin-inline:auto;color:#4B260E}
+.lapp header{height:var(--y);padding:0 clamp(22px,2.4vw,32px);display:flex;align-items:center;justify-content:space-between}
+.lapp header b{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.6px}
+.lapp header span{font-size:17px;color:#6E545C}
+.lapp ul{padding:10px clamp(22px,2.4vw,32px) 14px}
+.lapp li+li{border-top:1px solid #EADFD5}
+.vare{width:100%;display:flex;align-items:center;gap:18px;min-height:clamp(54px,5.2vw,62px);font-size:clamp(19px,1.7vw,23px);font-weight:500}
+.vare .n{position:relative;transition:color .2s}
+.vare .n::after{content:"";position:absolute;left:0;right:0;top:54%;height:1.6px;background:currentColor;transform:scaleX(0);transform-origin:0 0;transition:transform .3s}
+.vare .pers{margin-left:auto;opacity:0;transform:scale(.4);transition:opacity .2s,transform .35s var(--ut)}
+.vare[aria-checked="true"] .n{color:#8A6A5C}
+.vare[aria-checked="true"] .n::after{transform:none}
+.vare[aria-checked="true"] .pers{opacity:1;transform:none}
+
+.mat{min-height:clamp(640px,96vw,760px);justify-content:flex-end;background:#241A1C;padding-bottom:clamp(52px,7vw,72px)}
+.foto{position:absolute;inset:0;overflow:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity .6s}
+.foto img.vis{opacity:1}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,14,16,.92) 8%,rgba(24,14,16,.62) 45%,rgba(24,14,16,.1) 78%)}
+.mat .txt{position:relative;z-index:1}
+.retter{display:flex;gap:12px;margin-top:12px}
+.retter button{width:58px;height:58px;border-radius:50%;background:50% 50%/150% auto;box-shadow:0 0 0 2px rgba(255,255,255,.5);transition:box-shadow .2s,transform .3s var(--ut)}
+.retter button:hover{transform:translateY(-3px)}
+.retter button[aria-pressed="true"]{box-shadow:0 0 0 4px #fff}
+
+.steg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,16px)}
+.steg button{--y:clamp(104px,11.5vw,160px);--pr:#CDBFE6;--rf:#5B3C94;--rk:#8B78B4;--q:clamp(26px,2.4vw,32px);color:#33205E;transition:opacity .3s}
+.steg .o{height:var(--y);padding:0 clamp(18px,2vw,26px);display:flex;align-items:center;justify-content:space-between}
+.steg .tynn{font-size:clamp(62px,6.7vw,96px)}
+.steg .u{display:block;padding:clamp(13px,1.4vw,18px) clamp(18px,2vw,26px) clamp(16px,1.6vw,22px);font-weight:500;font-size:clamp(19px,1.7vw,24px)}
+.steg [aria-checked="true"]{opacity:.5}
+.steg button{transition:opacity .3s,background .6s,color .5s}
+.steg.sover button{opacity:1;background:#40336F;color:#D9CDF6;--pr:#6B5C9E;--rf:#7E68BE}
+.maane{position:absolute;z-index:1;right:max(var(--kant),calc(50% - 600px));top:clamp(70px,9vw,96px);width:clamp(44px,5vw,72px);aspect-ratio:1;border-radius:50%;box-shadow:calc(clamp(44px,5vw,72px)*-.24) calc(clamp(44px,5vw,72px)*.12) 0 0 #FFF0A6;opacity:0;transform:translateY(46px);transition:opacity .5s,transform 1.2s var(--ut);pointer-events:none}
+.sover~.maane,.ting:has(.sover) .maane{opacity:1;transform:none}
+
+.imorgen li{display:flex;align-items:center;gap:clamp(18px,2.2vw,30px);min-height:clamp(66px,6.4vw,92px);border-top:1px solid rgba(255,243,227,.3)}
+.imorgen li:last-child{border-bottom:1px solid rgba(255,243,227,.3)}
+.imorgen .tynn{font-weight:300;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.02em;width:3.2em}
+.imorgen b{font-weight:500;font-size:clamp(20px,1.9vw,27px)}
+.imorgen .hv{margin-left:auto;display:flex;gap:4px}
+
+/* På brede skjermer står klokken stille mens dagen går. */
+.dag{position:relative}
+@media (min-width:1000px){
+  .tid{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:clamp(40px,5.5vw,80px);align-items:center;min-height:760px}
+  .ting{max-width:none}.ting>*{margin-right:0}.ting>.tlf{margin-inline:auto}
+  .brev{font-size:clamp(16px,min(1.46vw,2.35vh),21px)}
+  .foto::after{background:linear-gradient(90deg,rgba(24,14,16,.9),rgba(24,14,16,.6) 38%,rgba(24,14,16,0) 72%)}
+  .mat{justify-content:normal}
+  .dag.fest{--ned:max(48px,calc(50vh - 292px));isolation:isolate;background:var(--nf);color:var(--nk);transition:background-color .7s,color .5s}
+  .fest .urspor{display:block;position:absolute;inset:0;z-index:3;pointer-events:none}
+  .fest .ur{position:sticky;top:0;height:100vh;margin-left:0;padding:var(--ned) max(var(--kant),calc(50% - 600px)) 0}
+  .fest .ur span{display:block;margin-left:-.04em}
+  .fest .tid{background:none;color:inherit;pointer-events:none;height:200vh;min-height:0;padding-block:0;align-items:start}
+  .fest .tid+.tid{margin-top:-100vh}
+  .fest .tid.forste,.fest .tid.siste{height:150vh}
+  .fest .txt{position:sticky;top:0;z-index:2;height:100vh;padding-top:var(--ned);opacity:0;transition:opacity .28s}
+  .fest .aktiv .txt{opacity:1;pointer-events:auto;transition:opacity .4s .12s}
+  .fest .txt .klokke{visibility:hidden}
+  .fest .ting{position:relative;z-index:1;height:100vh;margin-top:50vh;display:flex;flex-direction:column;justify-content:center;pointer-events:auto}
+  .fest .forste .ting{margin-top:0}
+  .fest .ting>.tlf{--b:min(400px,calc((100vh - 84px)*.473))}
+  .fest .foto{position:fixed;z-index:0;opacity:0;transition:opacity .6s}
+  .fest .aktiv .foto{opacity:1}
+  .fest .mat .ting{pointer-events:none}
+  .fest .maane{right:0;top:max(48px,calc(50vh - 356px))}
+}
+
+.slutt{background:var(--vin);color:#FFF3E3;padding:clamp(56px,6vw,96px) 0 120px}
+.slutt .stor{font-size:clamp(38px,4.4vw,64px);line-height:1.02;letter-spacing:-.03em;max-width:15em;text-wrap:balance}
+.slutt .br{max-width:560px;margin-top:18px}
+.sluttrad{display:grid;gap:clamp(36px,5vw,80px)}
+.tab{width:100%;border-collapse:collapse;font-size:clamp(17px,1.4vw,20px)}
+.tab th,.tab td{padding:16px 10px 16px 0;text-align:left;font-weight:400;border-top:1px solid rgba(255,243,227,.3);vertical-align:top;line-height:1.35}
+.tab th:first-child{width:44%}
+.tab thead th{border-top:0;font-size:clamp(20px,1.7vw,24px);font-weight:600;padding-bottom:14px}
+.tab .p{font-size:clamp(27px,2.7vw,38px);font-weight:300;letter-spacing:-.03em;white-space:nowrap}
+.tab small{display:block;font-size:16px;letter-spacing:0;font-weight:400;white-space:normal}
+@media (min-width:600px){.tab td:not(:first-child){white-space:nowrap}}
+.bunn{margin-top:clamp(44px,6vw,80px);display:flex;flex-wrap:wrap;align-items:flex-start;gap:22px 60px;font-size:17px}
+.lenker{flex:1 1 560px;display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:0 20px}
+@media (min-width:1100px){.lenker{flex:none;grid-template-columns:repeat(5,auto);gap:0 36px;margin-left:auto}}
+.lenker a{min-height:44px;display:inline-flex;align-items:center}
+.lenker a:hover{text-decoration:underline;text-underline-offset:5px}
+@media (min-width:1000px){.sluttrad{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}}
+@media (min-width:600px) and (max-width:1299px){.f1lead{position:static;width:auto;margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:34px}.f1lead p{max-width:24em}.f1lead div{margin-top:0;flex-wrap:nowrap}}
+@media (min-width:1300px) and (max-height:760px){.f1hode{--s:min(15.4vw,29vh,222px)}.f1lead p{font-size:calc(var(--s)*.097)}.f1lead div{gap:12px 16px;margin-top:16px}.f1lead .play{--h:48px!important}}
+@media (max-width:599px){
+  .f1hode{--s:29vw;padding-top:22px}.f1 h1{line-height:.84}
+  .f1lead{position:static;width:auto;margin-top:32px}.f1lead p{font-size:19px}.f1lead div{margin-top:22px}.play{--h:52px}
+  .tab th:first-child{width:38%}
+}
+
+/* Bryteren nederst hører til demoen, ikke til nettsiden. */
+.bytter{position:fixed;z-index:60;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:99px;background:#1B1217;color:#fff;box-shadow:0 10px 30px rgba(20,6,12,.35);font-size:16px;font-weight:500;white-space:nowrap}
+.bytter a{min-height:44px;display:flex;align-items:center;gap:9px;padding:0 18px 0 9px;border-radius:99px;transition:background .2s}
+.bytter a i{font-style:normal;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16)}
+.bytter a[aria-current="page"]{background:#fff;color:#1B1217}
+.bytter a[aria-current="page"] i{background:#F1DCE2}
+.bytter :focus-visible{outline-color:#FFE58F;border-radius:99px}
+@media (min-width:1000px){.bytter{left:max(var(--kant),calc(50% - 600px));transform:none}}   /* der er det ledig, også ved siden av telefonene */
+@media (max-width:599px){.bytter{font-size:15px;padding:4px}.bytter a{min-height:44px;padding:0 15px 0 7px;gap:8px}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Toppen, dagslinjen, brevet og telefonen. Basen er PC. mobil.css retter den for smale skjermer. --vw og --vh er 1 % av skjermen. */
+.reise{--vin:#76384D;--vinm:#4A1F2E;--kant:40px;--side:max(var(--kant),calc(50% - 600px));--ut:cubic-bezier(.2,.9,.25,1);--linje:124px;--fb:min(372px,calc(var(--vw)*27));position:relative;display:flex;flex-direction:column;background-color:var(--hf);color:var(--hk);font-family:Outfit,system-ui,sans-serif}
+.reise[data-v="1"]{--hf:#FFE58F;--hk:#4A1F2E;--kb:#76384D}
+.reise[data-v="2"]{--hf:#DCE7D5;--hk:#23392C;--kb:#23392C;--fb:min(300px,calc(var(--vw)*20.9))}
+.reise[data-v="3"]{--hf:#DCE7D5;--hk:#23392C;--kb:#241A1C;--linje:84px}
+.hode{position:relative;z-index:1;min-height:calc(var(--vh)*100 - 92px - var(--linje));padding:0 var(--side) 34px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hode h1{font-family:"Familjen Grotesk",Outfit,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+.led{font-size:clamp(19px,calc(var(--vw)*1.6),23px);line-height:1.48;max-width:23.5em;margin:0;text-wrap:pretty}
+.hkn{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.h1 h1{font-size:clamp(66px,calc(var(--vw)*8.9),134px);line-height:.88;letter-spacing:-.05em;margin-left:-.045em;white-space:nowrap}
+.h1 .led{margin-top:34px}.h1 .hkn{margin-top:36px}
+
+/* Telefonen med filmen */
+.film{position:absolute;z-index:2;top:0;right:var(--side);height:calc(var(--vh)*100 - var(--linje));padding-top:108px;overflow:hidden}
+.mob{--b:var(--fb);position:relative;width:var(--b);height:calc(var(--b)*2.081);border-radius:calc(var(--b)*.138);background:#15131a;padding:calc(var(--b)*.0357);flex:none}
+.mskj{position:relative;height:100%;border-radius:calc(var(--b)*.1048);overflow:hidden;background:#F2F4FA}
+.mskj>video,.mskj>img{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);max-width:none;height:calc(100% + 2px);object-fit:cover;object-position:50% 0}
+.oy4{position:absolute;z-index:5;left:50%;top:calc(var(--b)*.017);width:calc(var(--b)*.23);height:calc(var(--b)*.058);transform:translateX(-50%);border-radius:99px;background:#15131a}
+
+/* Dagslinjen */
+.linja{position:sticky;top:-52px;z-index:20;background-color:var(--lf,var(--hf));color:var(--lk,var(--hk))}
+.linja ol{display:flex;height:var(--linje);margin:0;padding:0 var(--side);list-style:none}
+.linja li{flex:1;min-width:0}
+.linja a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.linja b{font-size:clamp(32px,calc(var(--vw)*2.9),42px);line-height:54px;font-weight:200;opacity:.7}
+.linja .kort{display:none}
+.spor{display:block;position:relative;height:3px;margin:17px 0 15px;background:color-mix(in srgb,currentColor 30%,transparent)}
+.spor i{position:absolute;left:0;top:0;height:3px;width:calc(var(--g,0)*100%);background:currentColor}
+.spor::before{content:"";position:absolute;z-index:1;left:0;top:-5px;width:13px;height:13px;border-radius:50%;box-sizing:border-box;border:2.5px solid color-mix(in srgb,currentColor 45%,var(--lf,var(--hf)));background-color:var(--lf,var(--hf))}
+.linja .gjort .spor::before,.linja .na .spor::before{background-color:currentColor;border-color:currentColor}
+.ord{font-size:17px;line-height:20px;font-weight:400;opacity:.82}
+.linja .na b{opacity:1;font-weight:300}.linja .na .ord{opacity:1;font-weight:600}
+.linja .na .spor i::after{content:"";position:absolute;z-index:2;right:-10px;top:-8.5px;width:20px;height:20px;border-radius:50%;background:currentColor;box-shadow:0 0 0 6px color-mix(in srgb,currentColor 18%,transparent)}
+
+/* Brevet med fire farger */
+.b4{--e:1em;position:relative;font-size:var(--f4,17px)}
+.ark4{position:relative;overflow:hidden;width:24em;background:#FFFEFA;color:#2B2A33;padding:2.3em 2.1em 2.4em;font:400 1em/1.5 "Courier Prime",monospace;transform:rotate(-2deg);box-shadow:0 1px 2px rgba(40,30,20,.12),0 26px 50px -20px rgba(40,50,30,.38)}
+.ark4 p{margin:1.05em 0 0}.ark4 .bt{margin:0;font-weight:700;font-size:1.7em;line-height:1.3;letter-spacing:-.5px}
+.ark4 mark{color:inherit;padding:.14em .24em;margin:0 -.24em;background:linear-gradient(var(--m),var(--m)) 0 0/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lys4{position:absolute;left:0;right:0;top:0;height:7em;opacity:0;background:linear-gradient(rgba(255,226,122,0),rgba(255,226,122,.55));border-bottom:3px solid #E9B200;pointer-events:none}
+.bill4{position:absolute;left:13.6em;top:6.6em;width:17.6em;display:flex;flex-direction:column;gap:.86em;margin:0;padding:0;list-style:none}
+.bill4 li{filter:drop-shadow(0 2px 5px rgba(35,57,44,.17))}
+.ark4::after{content:"";position:absolute;left:14.2em;right:0;top:7em;height:23.2em;background:#FFFEFA}   /* så ordene ikke stikker fram mellom billettene */
+.h2 .ark4::after{left:15.2em}
+.bil4{position:relative;display:flex;height:5em;border-radius:1.4em;background:#fff;color:#23392C;-webkit-mask:radial-gradient(circle .5em at 5.3em 0,#0000 96%,#000),radial-gradient(circle .5em at 5.3em 100%,#0000 96%,#000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.bil4::after{content:"";position:absolute;left:calc(5.3em - 1px);top:1em;bottom:.9em;border-left:2px dotted rgba(51,35,42,.32)}
+.stubb4{width:5.3em;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--m);color:#33232A}
+.stubb4 b{font-size:2.5em;font-weight:300}.stubb4 small{font-size:max(.9em,13px);line-height:1.2;margin-top:.2em}
+.tekst4{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 1.1em;line-height:1.3}
+.tekst4 b{font-weight:600;font-size:1.22em;letter-spacing:-.01em;white-space:nowrap}.tekst4 small{font-size:max(.96em,14px);color:#4B5B50;white-space:nowrap}
+
+/* Tirsdag 2: brevet først. Billettene går inn i telefonen. */
+.reise[data-v="2"] .hode{--f4:clamp(11.6px,calc(var(--vw)*1.27),15px);flex-direction:row;align-items:center;justify-content:space-between;padding-right:calc(var(--side) + var(--fb))}
+.h2 .hv{width:calc(var(--vw)*30.4);max-width:440px;flex:none;position:relative;z-index:1}
+.h2 h1{font-size:clamp(46px,calc(var(--vw)*4.65),67px);line-height:.95;letter-spacing:-.045em;margin-left:-.03em}
+.h2 .led{font-size:clamp(18px,calc(var(--vw)*1.45),21px);margin-top:26px}.h2 .hkn{margin-top:32px}.fri4{margin:18px 0 0;font-size:17px;line-height:1.4}
+.h2 .b4{width:24em;margin-right:6.2em;flex:none}
+.h2 .bill4{left:14.8em;width:17.4em;top:7em}
+.reise[data-v="2"] .film{padding-top:112px}
+
+/* Tirsdag 3: klokka går. Fargen følger klokken. */
+.h3 h1{font-size:clamp(30px,calc(var(--vw)*3),42px);line-height:1.05;letter-spacing:-.03em}
+.stor3{position:relative;height:.95em;width:100%;font-size:clamp(150px,calc(var(--vw)*17),246px);margin:.06em 0 0 -.045em;font-weight:200}
+.set3{position:relative;height:1.05em;width:100%;font:700 clamp(38px,calc(var(--vw)*4.1),60px)/1.05 "Familjen Grotesk",Outfit,sans-serif;letter-spacing:-.035em;margin:.12em 0 0}
+.stor3 span,.set3 span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}
+.stor3 .vis,.set3 .vis{opacity:1}
+.h3 .led{margin-top:22px;font-size:clamp(18px,calc(var(--vw)*1.45),21px)}.h3 .hkn{margin-top:32px}
+.reise[data-v="3"] .linja{top:0}
+.reise[data-v="3"] .linja ol{gap:12px;align-items:stretch}
+.reise[data-v="3"] .linja a{flex-flow:row wrap;align-content:flex-start;align-items:baseline;gap:0 10px;padding-top:16px}
+.reise[data-v="3"] .linja b{font-size:22px;line-height:28px;font-weight:300}
+.reise[data-v="3"] .spor{order:-1;flex:0 0 100%;height:4px;border-radius:9px;margin:0 0 9px;overflow:hidden}
+.reise[data-v="3"] .spor i{height:4px;border-radius:9px}
+.reise[data-v="3"] .spor::before,.reise[data-v="3"] .na .spor i::after{display:none}
+.bak3{position:absolute;z-index:0;left:0;right:0;top:0;height:calc(var(--vh)*100);opacity:0;background-size:cover;background-position:50% 46%;pointer-events:none}
+.bak3::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,14,16,.86),rgba(24,14,16,0) 24%),linear-gradient(90deg,rgba(24,14,16,.9),rgba(24,14,16,.66) 46%,rgba(24,14,16,.35))}
+
+@media (max-width:899px){
+.reise{--kant:20px;--side:20px;--linje:58px;--fb:calc(var(--vw)*100 - 24px)}
+.reise[data-v="1"],.reise[data-v="2"],.reise[data-v="3"]{--linje:58px;--fb:min(420px,calc(var(--vw)*100 - 24px))}
+.hode{min-height:0;padding:10px 20px 0;display:block}
+.led{font-size:18px;line-height:1.45}
+.hkn{gap:12px 18px}
+.h1 h1{font-size:min(96px,calc(var(--vw)*15.6));line-height:.9;letter-spacing:-.05em}
+.h1 .led{margin-top:18px}.h1 .hkn{margin:20px 0 8px}
+.film{position:relative;right:auto;height:auto;padding:8px 0 44px;overflow:visible;display:flex;justify-content:center}
+.linja,.reise[data-v="3"] .linja{top:0}
+.linja a{justify-content:center}
+.linja b,.reise[data-v="3"] .linja b{font-size:15px;line-height:20px;font-weight:400;letter-spacing:-.02em;opacity:.85}
+.linja .na b,.reise[data-v="3"] .linja .na b{font-weight:600;opacity:1}
+.linja .lang{display:none}.linja .kort{display:inline}
+.ord,.reise[data-v="3"] .ord{display:none}
+.spor{margin:9px 0 7px}
+.linja li:last-child .spor{margin-right:-20px}
+.spor::before{width:11px;height:11px;top:-4px;border-width:2px}
+.linja .na .spor i::after{width:15px;height:15px;top:-6px;right:-7px;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
+.b4{--f4:min(17px,calc((var(--vw)*100 - 40px)/23.4))}
+.ark4{width:100%}
+.bill4{position:relative;left:auto;top:auto;width:auto;margin:-2em 4px 0;gap:10px}
+.bil4{height:4.7em}
+.ark4::after,.h2 .ark4::after{display:none}
+.bill4 li{filter:drop-shadow(0 6px 12px rgba(35,57,44,.16))}
+.tekst4 b{font-size:1.28em}.tekst4 small{font-size:max(1em,15px)}
+.reise[data-v="2"] .hode{--f4:min(17px,calc((var(--vw)*100 - 40px)/23.4));display:block;padding:10px 20px 0}
+.h2 .hv{width:auto;max-width:none}
+.h2 h1{font-size:min(66px,calc(var(--vw)*12));line-height:.96}
+.h2 .led{font-size:18px;margin-top:16px}.h2 .hkn{margin-top:20px}
+.h2 .b4{width:auto;margin:34px 0 0}
+.h2 .bill4{left:auto;top:auto;width:auto}
+.reise[data-v="2"] .film{padding:34px 0 48px}
+.reise[data-v="3"] .linja ol{gap:6px}
+.reise[data-v="3"] .linja a{padding-top:10px;gap:0}
+.reise[data-v="3"] .spor{margin:0 0 7px}
+.reise[data-v="3"] .linja li:last-child .spor{margin-right:0}
+.h3 h1{font-size:calc(var(--vw)*6.6)}
+.reise[data-v="3"] .hode{padding-top:14px}
+.stor3{font-size:min(210px,calc(var(--vw)*36.4));height:.86em;margin-top:.03em}
+.set3{font-size:min(50px,calc(var(--vw)*9));margin-top:.2em}
+.h3 .led{font-size:18px;margin-top:10px}.h3 .hkn{margin-top:16px}
+.reise[data-v="3"] .film{padding-top:22px}
+.bak3{height:calc(var(--vw)*150 + 430px)}
+.bak3::after{background:linear-gradient(rgba(24,14,16,.72),rgba(24,14,16,.62) 60%,rgba(24,14,16,.3))}
+}
+/* Gratis og Premium. Basen er PC. --vw er 1 % av skjermen. */
+.pris5{background:#FFE58F;color:#4A1F2E;font:400 19px/1.45 Outfit,system-ui,sans-serif}
+.pris5 *{box-sizing:border-box}.pris5 h2,.pris5 h3,.pris5 h4,.pris5 p,.pris5 ul{margin:0;padding:0;list-style:none}
+.inn5{max-width:1280px;margin:0 auto;padding:clamp(72px,calc(var(--vw)*7.4),116px) 40px clamp(80px,calc(var(--vw)*8),124px)}
+.pris5 h2{font:700 clamp(58px,calc(var(--vw)*6.7),100px)/.92 "Familjen Grotesk",Outfit,sans-serif;letter-spacing:-.05em;margin-left:-.04em}
+.led6{font-size:22px;line-height:1.48;max-width:23em;margin-top:24px!important;text-wrap:pretty}
+.fri5 li{display:flex;align-items:center;gap:14px;padding:8px 0;font-size:20px;line-height:1.35}
+.hk5{flex:none;color:#76384D;margin-left:-4px}.hk5 svg{display:block;width:22px;height:22px;stroke-width:2.2}
+.skjult5{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kr5{display:block;font-weight:200;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.pri5{display:inline-flex;gap:5px;vertical-align:middle}.pri5 i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.krone5{flex:none}
+/* Tabellen: et hvitt kort med Premium som ett helt felt i vin. Bare ord, og svake linjer bare på det hvite. --pb er bredden på Premium. */
+.tab5{--pb:218px;--opp5:18px;position:relative;isolation:isolate;table-layout:fixed;width:100%;border-spacing:0;background:#fff;border-radius:34px;font-size:19px;line-height:1.35;text-align:left;box-shadow:0 34px 60px -44px rgba(74,31,46,.5)}
+.tab5::before{content:"";position:absolute;z-index:-1;right:0;top:calc(var(--opp5)*-1);bottom:calc(var(--opp5)*-1);width:var(--pb);border-radius:32px;background:radial-gradient(130% 46% at 100% 0,rgba(248,190,120,.24),rgba(248,190,120,0)),linear-gradient(#45203A,#5E2E47 46%,#6A3550);box-shadow:0 30px 44px -26px rgba(62,24,44,.62)}
+.tab5 th,.tab5 td{padding:20px 12px;font-weight:400;vertical-align:top}
+.tab5 th:first-child{padding-left:34px}
+.tab5 .g5{width:134px}
+.tab5 .p5{width:var(--pb);padding-left:28px;padding-right:18px;color:#FFF3E3}
+.tab5 thead th{padding-top:30px;padding-bottom:30px}
+.tab5 .fo5{vertical-align:bottom;font:700 29px/1.1 "Familjen Grotesk",Outfit,sans-serif;letter-spacing:-.03em}
+.tab5 thead b{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:600}
+.tab5 .kr5{font-size:60px;margin:12px 0 9px -.03em}.tab5 small{display:block;font-size:16.5px;line-height:1.4;text-wrap:balance}.tab5 .p5 small{opacity:.86}
+.tab5 tbody :is(th,td){vertical-align:baseline}.tab5 tbody th,.tab5 tbody td:not(.p5){border-top:1px solid #F2E8E5}
+.tab5 tbody b{display:block;font-weight:600;letter-spacing:-.01em}.tab5 tbody th b{font-size:20px}
+.tab5 tbody span{display:block;margin-top:3px;font-size:16.5px;line-height:1.4;color:#765763;text-wrap:pretty}.tab5 tbody .p5 span{margin-top:1px;color:inherit;opacity:.86}
+.tab5 i{display:none;font-style:normal}
+.smaa5{font-size:17px;line-height:1.5;margin-top:40px!important;max-width:39em;text-wrap:pretty}
+.kort5 .inn5{display:grid;grid-template-columns:minmax(380px,1fr) minmax(0,740px);gap:0 56px;align-items:start}
+.kort5 h2{font-size:min(88px,calc(var(--vw)*6.3))}
+.kort5 .fri5{margin-top:34px}.kort5 .tab5{margin-top:18px}
+/* Små PC-skjermer og liggende nettbrett: overskriften og listen side om side, og tabellen under i full bredde */
+@media (min-width:900px) and (max-width:1179px){
+.kort5 .inn5{display:block}.kort5 .inn5>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:56px}
+.kort5 .fri5{grid-area:1/2/3/3;margin-top:0}.kort5 .tab5{margin-top:72px}
+}
+/* Premium med de fire bildene fra appen */
+.hv5{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0 60px;align-items:center}
+.vin5{margin-top:clamp(56px,calc(var(--vw)*5.4),84px);border-radius:46px;padding:60px 24px 24px;color:#FFF3E3;background:radial-gradient(circle at 92% -6%,rgba(248,190,120,.17),rgba(248,190,120,0) 52%),linear-gradient(155deg,#3E182C,#5E2E47 62%,#7A435F)}
+.vtopp5{display:flex;align-items:flex-end;justify-content:space-between;gap:30px 60px;padding:0 36px 44px}
+.vtopp5 h3{font:700 clamp(44px,calc(var(--vw)*4.5),66px)/.98 "Familjen Grotesk",Outfit,sans-serif;letter-spacing:-.045em;max-width:9.4em}.vtopp5 h3 .krone5{display:block;margin-bottom:16px}
+.pr5{flex:none;width:330px}.pr5 .kr5{font-size:78px;margin-left:-.03em}.pr5 p{font-size:18px;line-height:1.45;margin-top:12px;text-wrap:pretty}
+.rad5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fl5{display:flex;flex-direction:column;border-radius:32px;background:rgba(255,255,255,.07);padding:20px 30px 30px}
+.fl5 img{display:block;width:100%;max-width:430px;height:auto;margin:0 auto}
+.fl5 h4{font:600 28px/1.15 Outfit,system-ui,sans-serif;letter-spacing:-.02em;margin-top:6px}.fl5 p{font-size:18.5px;line-height:1.45;margin:8px 0 22px;text-wrap:pretty}
+.to5{display:flex;gap:10px;margin-top:auto}.to5>div{flex:1;border-radius:18px;padding:12px 16px 13px;background:rgba(255,255,255,.1)}.to5 .pro5{flex:1.5;background:rgba(245,181,68,.13);box-shadow:inset 0 0 0 1.5px rgba(245,181,68,.42)}
+.to5 small{display:flex;align-items:center;gap:7px;font-size:16px}.to5 small .pri5{margin-left:auto}.pro5 small{color:#F9C767}.to5 b{display:block;font-size:19px;font-weight:600;line-height:1.3;margin-top:2px}
+.alt5{margin-top:30px}.alt5 summary{display:flex;width:fit-content;align-items:center;gap:9px;min-height:54px;margin:0 auto;padding:0 26px;border-radius:99px;background:#fff;font-size:19px;font-weight:600;cursor:pointer;list-style:none}.alt5 summary::-webkit-details-marker{display:none}
+.alt5 summary svg{transition:transform .3s}.alt5[open] summary svg{transform:rotate(180deg)}.alt5 .tab5{max-width:860px;margin:46px auto 0}.alt5 .smaa5{max-width:800px;margin-inline:auto}
+/* Prisdelen */
+.pris7 h3{margin:0}
+.kr7{font-weight:200;font-size:104px;line-height:1;letter-spacing:-.05em;margin-left:-.04em!important;white-space:nowrap}
+.om7{font-size:20px;line-height:1.4}
+.smaa7{font-size:17px;line-height:1.5;max-width:46em;margin-top:36px!important;text-wrap:pretty}
+.li7 li{display:flex;gap:14px;font-size:21px;line-height:1.35;padding:9px 0}.li7 svg{flex:none;width:22px;height:22px;margin-top:3px;stroke-width:2.2;opacity:.75}
+/* Pris 1 */
+.en7 h2{font-size:clamp(62px,calc(var(--vw)*7.2),104px)}
+.kort7{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.k7{border-radius:40px;background:#fff;padding:44px 48px 46px}.k7 h3{display:flex;align-items:center;gap:10px;font:600 26px/1.2 Outfit,system-ui,sans-serif;letter-spacing:-.01em}
+.k7 .kr7{margin-top:22px}.k7 .om7{margin-top:10px}.k7 .li7{margin-top:30px}
+.vink7{color:#FFF3E3;background:linear-gradient(#45203A,#5E2E47 46%,#6A3550)}
+.alt7{font-size:21px;font-weight:600;margin-top:30px!important}.vink7 .li7{margin-top:8px!important}
+/* Premium-kortet er større, for der er det mer */
+.k7 .li7 li{font-size:20px}
+@media (min-width:1280px){.kort7{grid-template-columns:400px minmax(0,1fr);gap:20px}.k7{padding-inline:40px}.k7 .li7 li{font-size:19.5px;gap:12px}.vink7 .li7{display:grid;grid-template-columns:repeat(2,auto);grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:0 20px;justify-content:space-between;white-space:nowrap}}
+@media (max-width:899px){
+/* Mobil: bildene ligger ved siden av hverandre og sveipes, som i appen */
+.inn5,.kort5 .inn5{display:block;padding:60px 20px 68px}
+.pris5 h2{font-size:min(62px,calc(var(--vw)*15.4));line-height:.94}
+.led6{font-size:19px;margin-top:18px!important}
+.hv5{display:block}.fri5,.kort5 .fri5{margin-top:24px!important}.fri5 li{font-size:18px;padding:7px 0}
+.kort5 .tab5{margin-top:52px}
+/* To kolonner på mobil: det hvite er gratis og forklarer, det vinrøde er Premium */
+.tab5{--pb:clamp(128px,calc(var(--vw)*34),210px);--opp5:12px;display:block;font-size:17px;line-height:1.3;border-radius:28px;margin-inline:-6px;width:calc(100% + 12px)}
+.tab5::before{border-radius:26px}
+.tab5 thead,.tab5 tbody{display:block}.tab5 tr{display:grid;grid-template-columns:minmax(0,1fr) var(--pb);grid-template-rows:auto 1fr}
+.tab5 .fo5{position:absolute;width:1px;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%)}
+.tab5 .g5,.tab5 tbody .p5{width:auto}
+.tab5 th:first-child,.tab5 .g5,.tab5 td:not(.p5){padding-left:20px;padding-right:12px}.tab5 .p5{width:auto;padding-left:18px;padding-right:10px}
+.tab5 thead th{padding-top:22px;padding-bottom:22px}.tab5 thead b{font-size:18px;gap:7px}.tab5 thead .krone5{width:19px}
+.tab5 .kr5{font-size:min(50px,calc(var(--vw)*12.2));margin:9px 0 7px -.03em}.tab5 small{font-size:15px}
+.tab5 tbody th{grid-area:1/1;padding-top:19px;padding-bottom:0}.tab5 tbody td:not(.p5){grid-area:2/1;border-top:0;padding-top:9px;padding-bottom:19px}.tab5 tbody .p5{grid-area:1/2/3/3;padding-top:19px;padding-bottom:19px}
+.tab5 tbody th b{font-size:18px}.tab5 tbody span{font-size:16px}.tab5 tbody .p5 span{margin-top:4px}
+.tab5 i{display:inline}
+.smaa5{font-size:16.5px;margin-top:32px!important}
+.vin5{margin:46px -20px 0;border-radius:38px;padding:40px 0 26px}
+.vtopp5{display:block;padding:0 24px 30px}.vtopp5 h3{font-size:min(44px,calc(var(--vw)*11.2))}.vtopp5 h3 .krone5{margin-bottom:12px}
+.pr5{width:auto;margin-top:24px}.pr5 .kr5{font-size:66px}
+.rad5{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:0 16px!important;scrollbar-width:none}.rad5::-webkit-scrollbar{display:none}
+.fl5{flex:0 0 min(338px,calc(var(--vw)*85));scroll-snap-align:start;border-radius:28px;padding:10px 16px 18px}
+.fl5 h4{font-size:24px}.fl5 p{font-size:18px;margin-bottom:18px}.to5>div{flex:none;min-width:112px;padding:11px 12px 12px}.to5 .pro5{flex:1;min-width:0}.to5>div:first-child b{white-space:nowrap}.to5 b{font-size:17px}.to5 small{font-size:15px}
+.alt5 .tab5{margin:40px -6px 0}
+@media (max-width:350px){.tab5{--pb:114px}.tab5 th:first-child,.tab5 .g5,.tab5 td:not(.p5){padding-left:16px}.tab5 .p5{padding-left:13px;padding-right:6px}.tab5 thead b{font-size:17px;gap:6px}.tab5 thead .krone5{width:18px}}
+.en7 h2{font-size:min(62px,calc(var(--vw)*15.4))}
+.pris7 .inn5{display:block}
+.kr7{font-size:84px}.om7{font-size:18px}.smaa7{font-size:16.5px;margin-top:28px!important}.li7 li{font-size:18.5px;gap:12px;padding:7px 0}
+.kort7{grid-template-columns:1fr;gap:14px;margin:34px -6px 0}.k7{border-radius:32px;padding:28px 24px 28px}.k7 h3{font-size:22px}.k7 .kr7{margin-top:14px}.k7 .om7{margin-top:6px}.k7 .li7{margin-top:20px!important}.alt7{font-size:18.5px;margin-top:22px!important}.vink7 .li7{margin-top:6px!important}
+.k7 .li7 li{font-size:18.5px}
+@media (max-width:350px){.topp nav{gap:12px!important}.topp .funk svg{display:none}.topp .hent{padding:0 12px!important;white-space:nowrap}.k7{padding-inline:20px}}
+}
+/* Bare i demoen: bytte mellom de tre, filmen, brevet som spiller av, og dagen under en linje som står øverst. */
+body{background:var(--reisebunn,#FFE58F)}
+.reise{transition:background-color .7s,color .5s}
+.topp{color:inherit!important}
+.reise>.topp{z-index:30;flex:none}
+.reise[data-v="1"] [data-hode]:not([data-hode="1"]),.reise[data-v="2"] [data-hode]:not([data-hode="2"]),.reise[data-v="3"] [data-hode]:not([data-hode="3"]){display:none}
+.reise:not([data-v="2"]) .v2,.reise[data-v="2"] .v13,.reise:not([data-v="2"]) .son{display:none}
+.reise[data-v="2"] #v-dagen,.reise:not([data-v="2"]) #v-brevet{display:none}
+.reise:not([data-v="3"]) .bak3{display:none}
+.bak3{background-image:url(/side/felles/taco.webp);transition:opacity .7s}
+.reise[data-v="3"][data-na="4"] .bak3{opacity:1}
+.reise[data-v="3"][data-na="4"]{--kb:#FFF3E3}.reise[data-v="3"][data-na="4"] .topp .hent{color:#241A1C}
+.reise[data-v="3"][data-na="6"]{--kb:#FFF3E3}.reise[data-v="3"][data-na="6"] .topp .hent{color:#4A1F2E}
+.stor3 span,.set3 span{transition:opacity .22s}
+.stor3 .vis,.set3 .vis{transition:opacity .35s .12s}
+.linja{transition:background-color .7s,color .5s}
+.linja:not(.limt){background-color:transparent}
+.linja a:hover .ord,.linja a:hover b{opacity:1}
+.linja :focus-visible{outline-offset:-3px}
+.filmrom{position:relative}
+.film{padding-left:64px}
+.pause{position:absolute;z-index:6;left:-60px;top:calc(var(--vh)*100 - var(--linje) - 108px - 62px);width:44px;height:44px;border-radius:50%;border:1.8px solid currentColor;display:flex;align-items:center;justify-content:center;opacity:.75;transition:opacity .2s}
+.pause:hover{opacity:1}
+.pause .sp,.film.stoppet .pause .pa{display:none}.film.stoppet .pause .sp{display:block}
+.reise[data-v="2"] .pause{top:calc(var(--fb)*2.081 - 50px)}
+.ark4::after{transition:opacity .4s 1.6s}.b4[data-trinn="0"] .ark4::after{opacity:0;transition:none}
+.b4styr{display:flex;justify-content:center;position:relative;z-index:3;width:24em;max-width:100%}
+
+/* Brevet spiller av: lyset går over, fargene kommer, og billettene løfter seg ut */
+.ark4 mark{transition:background-size .45s calc(.35s + var(--d)*.3s) ease-out}
+.bill4 li{transition:opacity .3s calc(1.55s + var(--d)*.22s),transform .7s calc(1.55s + var(--d)*.22s) var(--ut)}
+.b4[data-trinn="0"] mark{background-size:0 100%;transition:none}
+.b4[data-trinn="0"] .bill4 li,.b4[data-trinn="1"] .bill4 li{opacity:0;transform:translateX(-70px)}
+.b4[data-trinn="0"] .bill4 li{transition:opacity .3s,transform .01s .3s}
+.b4[data-trinn="2"] .lys4{animation:lys4 1.9s .1s ease-in-out}
+@keyframes lys4{from{transform:translateY(-7em);opacity:1}90%{opacity:1}to{transform:translateY(33em);opacity:0}}
+.saa{font:700 clamp(24px,2.2vw,31px)/1.1 "Familjen Grotesk",Outfit,sans-serif;letter-spacing:-.02em;margin-bottom:14px}
+.scenemob{--b:min(330px,82vw);margin-inline:auto}
+.ting>div.v13{width:100%}
+
+@media (min-width:900px){
+  .ting .b4{--f4:clamp(13px,min(1.18vw,2vh),17px)}
+}
+@media (min-width:1000px){
+  /* Linjen dekker de øverste 72 pikslene i scenene */
+  .dag.fest{--ned:max(90px,calc(50vh - 270px))}
+  .fest .ting{padding-top:72px}
+  .fest .ting>.tlf,.fest .scenemob{--b:min(372px,calc((100vh - 120px)*.473))}
+  .fest .txt .saa{position:absolute;top:calc(var(--ned) - 52px)}
+}
+@media (max-width:899px){
+  .film{padding-left:0}
+  .pause,.reise[data-v="2"] .pause{left:auto;right:4px;top:auto;bottom:-50px}.film{padding-bottom:66px!important}
+  .b4[data-trinn="0"] .bill4 li,.b4[data-trinn="1"] .bill4 li{transform:translateY(-34px)}
+  .b4styr{width:auto}
+  .tid{scroll-margin-top:58px}
+  .topp .merke{color:inherit}
+}
+@media (min-width:900px){.bytter{left:50%;top:20px;bottom:auto;transform:translateX(-50%)}.idagen .bytter{top:auto;bottom:16px;left:max(40px,calc(50% - 600px));transform:none}}
+@media (min-width:900px) and (max-width:1239px){.bytter a:not([aria-current]){padding:0 6px}.bytter a:not([aria-current]) span{display:none}}
+@media (max-width:599px){.bytter a{padding:0 13px 0 6px}.bytter a:not([aria-current]) span{display:none}.bytter a:not([aria-current]){padding:0 6px}}
+/* Små PC-skjermer: scenen får mer av bredden, så lappene fra brevet og telefonen får plass, og tallene til høyre for logoen dekker ikke menyen */
+@media (min-width:1000px) and (max-width:1239px){.tid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media (min-width:900px) and (max-width:1099px){.bytter{left:38%}}
+@media (min-width:900px) and (max-width:1179px){.reise[data-v="2"] .pause{left:calc(50% - 22px);top:min(calc(var(--fb)*2.081 + 14px),calc(var(--vh)*100 - var(--linje) - 164px))}}
+
+/* Funksjonssiden. Basen er mobil, @rute er fra 680 px, @pc fra 1000 px og @stor fra 1200 px. --vw og --vh er 1 % av skjermen. */
+.ett6,.alle6{position:relative;font-family:Outfit,system-ui,sans-serif;--side:20px}
+.alle6 h1,.sp6{font-family:"Familjen Grotesk",Outfit,sans-serif;font-weight:700;margin:0}
+.sp6{font-size:min(28px,calc(var(--vw)*6.7));line-height:1.1;letter-spacing:-.03em}
+.svar6{margin:.02em 0 .1em -.035em;font-size:clamp(60px,22.5cqi,150px);line-height:.98;font-weight:200;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.led6b{margin:0;font-size:17px;line-height:1.4;text-wrap:pretty}
+
+/* Telefonen. Rammen følger bredden, og skjermen er et ekte skjermbilde. */
+.mob6{position:relative;flex:none;width:var(--b);height:calc(var(--b)*2.1);box-sizing:border-box;padding:calc(var(--b)*.0245);border-radius:calc(var(--b)*.152);background:#1B181E;box-shadow:inset 0 0 0 1px #5C5662,inset 0 0 0 2.5px #0F0D11,0 calc(var(--b)*.02) calc(var(--b)*.05) rgba(45,18,30,.16),0 calc(var(--b)*.1) calc(var(--b)*.2) calc(var(--b)*-.05) rgba(45,18,30,.34)}
+.sk6{position:relative;height:100%;border-radius:calc(var(--b)*.128);overflow:hidden;background:#F2F4FA;transform:translateZ(0)}
+.sk6 img{display:block;width:100%;height:auto}
+.mob6::after{content:"";position:absolute;left:50%;top:calc(var(--b)*.055);width:calc(var(--b)*.036);height:calc(var(--b)*.036);margin-left:calc(var(--b)*-.018);border-radius:50%;background:#0F0D11}
+
+/* ---------------- Funksjoner 5: ett av gangen. Rommene har fast størrelse, så ingenting flytter seg. */
+.ett6{z-index:2;display:flex;flex-direction:column;min-height:min(calc(var(--vh)*100 - var(--opp,0px)),calc(var(--vw)*215));color:var(--k);background-color:var(--f);transition:color .25s}
+.fler6{position:absolute;inset:0;overflow:hidden}
+.fl{position:absolute;inset:0}
+.st6{display:grid}.lag6{grid-area:1/1;min-width:0}
+/* Teksten som går, er borte med en gang. Flaten og skjermen blir liggende til den neste har lagt seg over. */
+.lag6{opacity:0;visibility:hidden}
+.te6 .lag6{transform:translateY(8px)}
+.fl,.sk6 .lag6{opacity:0;visibility:hidden;transition:opacity 0s .4s,visibility 0s .4s,transform 0s .4s}
+.sk6 .lag6{position:absolute;inset:0 0 auto;transform:translateX(9%)}
+.ord6{container-type:inline-size}
+.rom6{position:relative;z-index:1;flex:1;display:grid;grid-template:auto minmax(calc(var(--vw)*104),1fr)/minmax(0,1fr);padding:2px 0 0}
+.ord6{padding:0 var(--side)}
+.ett6 h1{margin:0 0 10px;font:500 16px/1.35 Outfit,system-ui,sans-serif}.ett6 h1 span{white-space:nowrap}
+.tl6{--b:calc(var(--vw)*78);grid-area:2/1;position:relative;margin-top:20px;overflow:hidden}
+.tl6 .mob6{position:absolute;top:4px;left:50%;margin-left:calc(var(--b)/-2)}
+/* Raden med taster ligger over nederste del av telefonen, og følger med nederst på skjermen */
+.dokk6{grid-area:2/1;align-self:end;position:sticky;bottom:12px;z-index:3;margin:0 10px 12px;border-radius:28px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(45,18,30,.1),0 18px 40px -12px rgba(45,18,30,.42);overflow:hidden}
+.rad6{position:relative;display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:14px 10px 10px;scroll-padding:0 40%}
+.rad6::-webkit-scrollbar{display:none}
+.kn6{position:relative;flex:none;width:65px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#2A1620;font-size:14px;line-height:1.2;font-weight:500;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.kn6 input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.kn6 img{display:block;width:52px;height:52px;border-radius:15px;box-shadow:0 0 0 1px rgba(42,22,32,.08),0 3px 7px -1px rgba(42,22,32,.24);transition:transform .4s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+@keyframes inn6{from{opacity:0;transform:translateY(16px) scale(.7)}}
+.kn6 img{animation:inn6 .55s cubic-bezier(.2,1.5,.4,1) calc(var(--n,0)*45ms + .15s) backwards}
+.kn6:active img{transform:scale(.93)}
+.kn6:has(:checked){font-weight:700}
+.kn6:has(:checked) img{transform:translateY(-3px) scale(1.1);box-shadow:0 0 0 2px #fff,0 0 0 4.5px #2A1620,0 12px 18px -6px rgba(42,22,32,.5)}
+.kn6:has(:focus-visible) img{outline:3px solid #2A1620;outline-offset:6px}
+
+/* ---------------- Funksjoner 6: alle ni nedover */
+.alle6{background:#FFFBF2;color:#4A1F2E}
+.alle6 .bilde6{position:relative;display:flex;justify-content:center;clip-path:inset(-60px -400px 0);padding-top:6px;--b:calc(var(--vw)*80);height:calc(var(--vw)*116)}
+.hin6{padding:18px var(--side) 30px}
+.hin6 h1{font-size:min(58px,calc(var(--vw)*13.4));line-height:.94;letter-spacing:-.05em;margin-left:-.03em}
+.hin6 p{font-size:19px;line-height:1.45;margin:16px 0 0;text-wrap:pretty}
+.mos6{display:grid;grid-template-columns:minmax(0,1fr)}
+.felt6{position:relative;container-type:inline-size;overflow:hidden;overflow:clip;padding:44px var(--side) 0;color:var(--k)}
+.felt6 .led6b{font-size:18px}
+.felt6 .bilde6{margin:28px calc(var(--side)*-1) 0}
+/* To telefoner: den ene bak den andre */
+.to6 .bilde6{display:block;height:calc(var(--vw)*122);--b:calc(var(--vw)*69)}
+.to6 .mob6{position:absolute;right:calc(var(--vw)*2.6);top:6px}
+.to6 .bak6{--b:calc(var(--vw)*62);right:auto;left:calc(var(--vw)*2.6);top:calc(var(--vw)*13)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){@keyframes opp6{from{transform:translateY(var(--fra,72px))}}
+.felt6 .bilde6{view-timeline:--felt block}.felt6 .mob6{animation:opp6 linear both;animation-timeline:--felt;animation-range:entry 0% entry 75%}.felt6 .bak6{--fra:150px}}}
+@media (max-height:520px){.dokk6{position:relative;bottom:0}}
+@media (min-width:680px){
+.ett6,.alle6{--side:clamp(20px,calc(var(--vw)*3.2),40px)}
+.sp6{font-size:clamp(24px,calc(var(--vw)*3.6),34px)}
+.led6b,.felt6 .led6b{font-size:19px}
+/* 5: teksten til venstre, telefonen til høyre og tastene nederst */
+.ett6{min-height:0}.rom6{grid-template:calc(var(--vw)*78)/minmax(0,1fr) calc(var(--vw)*44)}
+/* Teksten står høyt nok til at raden med taster aldri dekker den, også i et lavt vindu */
+.ord6{grid-area:1/1;align-self:start;padding:clamp(8px,calc(var(--vh)*35 - 168px),calc(var(--vw)*12)) 0 118px var(--side)}
+.tl6{--b:calc(var(--vw)*39);grid-area:1/2;margin-top:0}
+.dokk6{grid-area:1/1/2/3;justify-self:center;margin:0 var(--side) 18px}
+.rad6{padding:16px 14px 12px}
+.kn6{width:clamp(68px,calc(var(--vw)*9.9),84px)}.kn6 img{width:54px;height:54px;border-radius:16px}
+@media (hover:hover){.kn6:hover img{transform:translateY(-3px) scale(1.06)}.kn6:has(:checked):hover img{transform:translateY(-3px) scale(1.1)}}
+/* 6: teksten til venstre og telefonen til høyre */
+.hode6{position:relative}.hin6{padding:calc(var(--vw)*7) 0 0 var(--side);width:50%}.hin6 h1{font-size:calc(var(--vw)*7.7)}.hin6 p{font-size:21px;max-width:15em}
+.hode6 .bilde6{margin-top:calc(var(--vw)*-33);margin-left:52%;--b:calc(var(--vw)*39);height:calc(var(--vw)*62)}
+.felt6{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);grid-template-rows:1fr auto auto auto 1fr;gap:0 calc(var(--vw)*4);padding:0 0 0 var(--side)}
+.felt6 .sp6{grid-row:2}.felt6 .svar6{grid-row:3;font-size:clamp(60px,10.4cqi,120px)}.felt6 .led6b{grid-row:4}
+.felt6 .bilde6{grid-column:2;grid-row:1/6;margin:calc(var(--vw)*5) 0 0;--b:calc(var(--vw)*40);height:calc(var(--vw)*62)}
+.to6 .bilde6{--b:calc(var(--vw)*34);height:calc(var(--vw)*64)}
+.felt6 .led6b,.hin6 p{text-wrap:pretty}.to6 .mob6{left:auto;right:calc(var(--vw)*4);top:calc(var(--vw)*1)}.to6 .bak6{--b:calc(var(--vw)*30);left:0;right:auto;top:calc(var(--vw)*8)}
+}
+@media (min-width:1000px){
+/* 5: tastene står under teksten, og telefonen går ned i kanten */
+.ett6{min-height:calc(var(--vh)*100 - var(--opp,0px))}
+.rom6{--b:min(400px,calc(var(--vw)*28));flex:1;width:100%;max-width:1280px;margin:0 auto;padding:0 var(--side);grid-template-columns:minmax(0,1fr) var(--b);grid-template-rows:1fr auto auto 1fr;gap:0 min(60px,calc(var(--vw)*4));box-sizing:border-box}
+.ord6{grid-area:2/1;align-self:auto;padding:0}
+.ett6 h1{font-size:19px;margin-bottom:18px}
+.ett6 .sp6{font-size:clamp(32px,min(calc(var(--vw)*3.3),calc(var(--vh)*5.6)),50px)}
+.ett6 .svar6{font-size:min(clamp(96px,23cqi,176px),calc(var(--vh)*20))}
+.ett6 .led6b{font-size:clamp(18px,calc(var(--vw)*1.5),22px);max-width:25em}
+.tl6{--b:inherit;grid-area:1/2/5/3;overflow:visible}
+.tl6 .mob6{top:max(8px,calc((100% - var(--b)*2.1)/2));left:0;margin:0}
+.ett6{overflow:hidden}
+.dokk6{grid-area:3/1;justify-self:start;position:static;background:rgba(255,255,255,.95);margin:calc(var(--vh)*4.4) 0 24px calc(-1*clamp(0px,calc(var(--vw)*1),14px))}
+.rad6{padding:18px 14px 14px}
+.kn6{width:clamp(64px,calc(var(--vw)*5.5),79px)}.kn6 img{width:clamp(46px,calc(var(--vw)*4.3),62px);height:clamp(46px,calc(var(--vw)*4.3),62px);border-radius:29%}
+@media (hover:hover){.kn6:hover img{transform:translateY(-5px) scale(1.12)}.kn6:hover+.kn6 img,.kn6:has(+.kn6:hover) img{transform:translateY(-2px) scale(1.04)}.kn6:has(:checked) img,.kn6:has(:checked):hover img{transform:translateY(-3px) scale(1.1)}}
+/* 6: to og to felt ved siden av hverandre, og hele bredden der det er to telefoner */
+.alle6{--m:max(40px,calc(50% - 600px))}
+.hode6 .hin6{width:auto;max-width:1280px;margin:0 auto;padding:calc(var(--vh)*15) 40px 0;box-sizing:border-box}.hin6 h1{font-size:clamp(76px,calc(var(--vw)*8.4),124px);line-height:.92}.hin6 p{font-size:23px;margin-top:26px}
+.hode6{height:min(780px,max(600px,calc(var(--vh)*100 - var(--opp,0px))))}.hode6 .bilde6{--b:min(420px,calc(var(--vw)*30));position:absolute;top:92px;bottom:0;right:var(--m);width:var(--b);height:auto;margin:0;padding:0}
+.mos6{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stor6{grid-column:1/-1}
+.halv6{display:block;padding:calc(var(--vw)*4.4) 40px 0;text-align:center}.halv6 .svar6{font-size:clamp(100px,22cqi,168px);margin-left:0}.halv6 .led6b{max-width:21em;margin:0 auto;text-wrap:balance}
+.halv6 .bilde6{--b:min(380px,calc(var(--vw)*27));margin:36px 0 0;height:calc(var(--b)*1.16)}
+.stor6{grid-template-columns:minmax(0,1fr) min(590px,calc(var(--vw)*44));padding:0 max(40px,calc(50cqi - 600px));gap:0 36px;height:min(720px,calc(var(--vw)*52))}
+.stor6 .sp6{font-size:clamp(32px,calc(var(--vw)*3.2),46px)}.stor6 .svar6{font-size:min(142px,calc(var(--vw)*9.7))}.stor6 .led6b{font-size:22px;max-width:18em}
+.stor6 .bilde6{--b:min(356px,calc(var(--vw)*26.6));margin:0;height:100%;width:100%;padding:0}.stor6 .mob6{left:auto;right:0;top:56px}.stor6 .bak6{--b:min(326px,calc(var(--vw)*24.2));left:0;right:auto;top:132px}
+}
+@media (min-width:1200px){
+}
+/* ------------------------------------------------ Nettstedet: det som er felles for forsiden og funksjonssiden */
+body{background:#76384D}
+main :is(h1,h2):focus{outline:none}
+
+/* Menyen ligger øverst hele veien. På toppen av siden er den tydelig. Når dere ruller, blir den lavere og svakere og får fargen til feltet rett under.
+   På PC kan det ligge to felt ved siden av hverandre, derfor har den én farge til venstre (--mv) og én til høyre (--mh). side.js setter dem. */
+@property --mv{syntax:"<color>";inherits:true;initial-value:#DCE7D5}
+@property --mh{syntax:"<color>";inherits:true;initial-value:#DCE7D5}
+body{--topp:72px;--kant:40px}
+.toppluft{flex:none;height:92px}
+.topp{position:fixed;left:0;right:0;top:0;max-width:none;height:92px;padding-inline:max(var(--kant),calc(50% - 600px));z-index:30;pointer-events:none;view-transition-name:topp;transition:height .35s var(--ut),--mv .4s,--mh .4s}
+.topp>*{pointer-events:auto;transition:color .4s}
+.topp::before{content:"";position:absolute;z-index:-1;inset:0 0 -14px;background:linear-gradient(90deg,var(--mv) 50%,var(--mh) 50%);-webkit-mask:linear-gradient(#000 calc(100% - 14px),transparent);mask:linear-gradient(#000 calc(100% - 14px),transparent);opacity:0;transition:opacity .25s;pointer-events:none}
+.topp .merke{color:var(--kv,#23392C);gap:0}.topp nav{color:var(--kh,#23392C)}
+.topp .merke span{padding-left:12px;max-width:90px;overflow:hidden;transition:max-width .4s var(--ut),padding .4s var(--ut),opacity .2s}
+.topp nav>*{transition:opacity .25s,background-color .25s,box-shadow .25s}
+.topp .hent{background:var(--kh,#23392C);color:var(--mh)}
+.topp.nede{height:var(--topp)}.topp.nede::before{opacity:1}
+.topp.nede .merke span{max-width:0;padding:0;opacity:0}
+.topp.nede nav>*{opacity:.8}
+.topp.nede .hent{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--kh) 42%,transparent)}
+.topp.nede nav>:is(:hover,:focus-visible,[aria-expanded="true"]){opacity:1}
+@media (hover:hover){.topp.nede .hent:hover{background:var(--kh);color:var(--mh)}.topp nav>:not(.hent):hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}}
+/* Er menyen åpen, er linjen og panelet ett stykke */
+.topp.apen{--mv:#FFF6DC!important;--mh:#FFF6DC!important;--kv:#4A1F2E!important;--kh:#4A1F2E!important}.topp.apen::before{opacity:1}
+.panel{position:fixed;z-index:29;top:var(--topp);max-height:calc(100vh - var(--topp));max-height:calc(100dvh - var(--topp));overflow-y:auto;overscroll-behavior:contain}
+.topp:not(.nede)+.panel{top:92px;max-height:calc(100vh - 92px)}
+/* Samme marger, samme logo og samme meny på begge sidene, hele veien ned */
+main,.alle6{--kant:40px}.alle6{--side:var(--kant);--kb:#241A1C}
+@media (max-width:899px){main,.alle6{--kant:20px}}
+::view-transition{pointer-events:none}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+
+/* Menyen: ni bilder, navnet og spørsmålet det svarer på */
+.ni{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 34px;padding-block:10px 14px}
+.ni a{display:flex;align-items:center;gap:18px;min-height:88px;margin-inline:-14px;padding:10px 14px;border-radius:26px;transition:background .2s}
+.ni a:hover{background:rgba(255,255,255,.8)}
+.ni img{flex:none;width:66px;height:66px;border-radius:20px;box-shadow:0 0 0 1px rgba(42,22,32,.07),0 4px 10px -3px rgba(42,22,32,.28)}
+.ni span{font-size:17px;line-height:1.3;color:#6E545C}
+.ni b{display:block;font:700 23px/1.15 "Familjen Grotesk",Outfit,sans-serif;letter-spacing:-.02em;color:#4A1F2E;margin-bottom:3px}
+.nibunn{display:flex;gap:30px;padding-block:14px 26px;border-top:1px solid #E9DCC2;font-size:18px;font-weight:600}
+.nibunn a{min-height:44px;display:inline-flex;align-items:center}
+.nibunn a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+@media (min-width:760px) and (max-width:1099px){.ni{gap:4px 20px}.ni a{gap:14px}.ni img{width:54px;height:54px;border-radius:17px}.ni b{font-size:20px}.ni span{font-size:16px}}
+
+/* På PC legger klokkeslettene seg inn i menylinjen når dagen begynner, mellom logoen og menyen. Da mister ikke scenene plass. */
+.reise[data-v="3"] .linja ol{transition:padding .5s var(--ut)}
+@media (min-width:900px){
+  .linja.oppe{z-index:31;background:none;pointer-events:none;transition:opacity .2s}
+  .linja.oppe a{pointer-events:auto}
+  .reise[data-v="3"] .linja.oppe ol{padding-inline:calc(var(--side) + 76px) calc(var(--side) + var(--navb,290px) + 40px)}
+  .reise[data-v="3"] .linja.oppe a{height:var(--topp);padding-top:19px}
+  .reise[data-v="3"] .linja.oppe b{font-size:clamp(18px,calc(var(--vw)*1.5),21px);line-height:24px}
+  .linja.oppe .ord{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .linja.ute,.topp.apen~main .linja.oppe{opacity:0;visibility:hidden}
+}
+/* Når dere kommer til en side fra en lenke, skal overskriften stå klar av menyen */
+.felt6{scroll-margin-top:40px}.pris5{scroll-margin-top:12px}
+@media (max-width:899px){
+  body{--topp:56px;--kant:20px}
+  .toppluft,.topp{height:56px}
+  .topp:not(.nede)+.panel{top:56px;max-height:calc(100dvh - 56px)}
+  .topp .merke{min-width:44px}.topp .merke svg{width:34px;height:34px}
+  .topp nav{display:flex;gap:26px}
+  .topp .hent{padding:0 18px;min-height:44px}
+  /* Klokkeslettene ligger rett under menyen, som ett stykke */
+  .reise,.reise[data-v="3"]{--linje:46px}
+  .linja,.reise[data-v="3"] .linja{top:56px}
+  .reise[data-v="3"] .linja a{padding-top:4px}
+  .topp.idag::before{inset:0;-webkit-mask:none;mask:none}
+  .linja.oppe::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(var(--lf),transparent);pointer-events:none}
+  .pris5{scroll-margin-top:24px}
+}
+@media (max-width:599px){
+  .topp{font-size:16px;gap:12px}
+  .topp .merke span{display:none}
+  .topp nav{gap:clamp(12px,5.4vw,24px)}
+  .topp .funk{gap:4px}.topp .funk svg{width:16px}
+}
+@media (max-width:350px){.topp{font-size:15.5px}.topp nav{gap:13px}.topp .hent{padding:0 14px}}
+
+/* Telefonen er den samme på begge sidene */
+.film{overflow:visible;clip-path:inset(0 -140px)}
+.film .mob6{--b:var(--fb)}
+.sk6 video{display:block;width:100%;height:auto}
+.ting>.mob6{--b:min(330px,82vw);margin-inline:auto}
+.hentetlf img{position:absolute;left:0;top:0;opacity:0;transition:opacity .28s}.hentetlf img.vis{opacity:1}
+.pekrom{position:absolute;left:0;top:0;width:100%;aspect-ratio:900/1948;pointer-events:none}
+
+/* Ingen bokstaver under 14 punkt, og boblen er like høy mens mormor skriver */
+.pers{font-size:max(14px,calc(var(--p,34px)*.44))}.stubb4 small{font-size:max(.9em,14px)}.boble .prikker{vertical-align:top}
+@media (max-width:899px){.ark4 p:not(.bt){font-size:max(14px,1em)}}
+@media (min-width:900px){.ting .b4{--f4:clamp(14px,min(1.18vw,2vh),17px)}}
+
+/* Leggerutinen har seks steg, som i appen */
+#natta:not(.to) br{display:none}
+.steg.seks .u{font-size:clamp(17px,1.35vw,20px);letter-spacing:-.01em;line-height:1.25;padding-inline:16px 10px}
+.steg.seks .o{padding-inline:16px}
+.steg.seks button{--y:clamp(88px,8vw,122px)}
+.steg.seks .tynn{font-size:clamp(54px,5vw,76px)}
+
+/* Broen fra dagen til funksjonssiden */
+.resten{background:#FFFBF2;color:#4A1F2E;padding-block:clamp(64px,7.4vw,116px)}
+.resten h2{font-size:clamp(46px,5.3vw,76px);line-height:.98;letter-spacing:-.034em;text-wrap:balance}
+.resten .br{max-width:20em;margin-top:clamp(16px,1.7vw,24px)}
+.resten .knapp{--k:#4A1F2E;margin-top:clamp(24px,2.4vw,34px)}
+.resten li+li{border-top:1px solid #EADFD0}
+.resten li a{display:flex;align-items:center;gap:clamp(16px,1.9vw,28px);min-height:clamp(88px,9vw,126px);font:700 clamp(23px,2.5vw,35px)/1.1 "Familjen Grotesk",Outfit,sans-serif;letter-spacing:-.03em}
+.resten li img{flex:none;width:clamp(56px,5.4vw,76px);height:auto;border-radius:29%;box-shadow:0 0 0 1px rgba(42,22,32,.07),0 5px 12px -4px rgba(42,22,32,.3);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.resten li svg{flex:none;margin-left:auto;transition:transform .3s var(--ut)}
+@media (hover:hover){.resten li a:hover img{transform:scale(1.07)}.resten li a:hover svg{transform:translateX(7px)}}
+.resten ul{margin-top:36px}
+
+/* Bunnen */
+.veier{display:flex;flex-wrap:wrap;align-items:center;gap:4px 30px;margin-top:clamp(18px,1.8vw,26px);font-size:clamp(18px,1.5vw,21px);line-height:1.45}
+.veier a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.slutt{padding-bottom:clamp(56px,6vw,88px)}
+.lenker{grid-auto-flow:column;grid-template-columns:none!important;grid-template-rows:repeat(6,auto);gap:0 24px!important}
+@media (min-width:680px){.lenker{grid-template-rows:repeat(3,auto);gap:0 44px!important;justify-content:start}}
+@media (min-width:1100px){.lenker{gap:0 56px!important}}
+
+/* Telefonen på toppen er like stor og står på samme sted på begge sidene, så bare klokka og ordene skifter når man bytter */
+@media (min-width:680px) and (max-width:899px){
+  .hode6{min-height:calc(var(--vw)*68)}
+  .hode6 .bilde6{position:absolute;left:52%;right:0;top:82px;bottom:0;margin:0;height:auto}
+  .stor3{font-size:min(210px,calc(var(--vw)*36.4),calc(var(--vh)*27))}
+}
+@media (min-width:760px) and (max-width:899px){.hode6 .bilde6{top:104px}}
+@media (min-width:900px){
+  .hode6 .bilde6{--b:min(372px,calc(var(--vw)*27));position:absolute;top:108px;bottom:0;left:auto;right:max(40px,calc(50% - 600px));width:var(--b);height:auto;margin:0;padding:0}
+}
+@media (min-width:900px) and (max-width:999px){.hode6{min-height:calc(var(--vw)*64)}}
+/* Dagslinjen: ordet under klokkeslettet når det ikke er plass til begge på én linje */
+@media (min-width:900px) and (max-width:1179px){.reise[data-v="3"] .linja a{flex-flow:column nowrap;align-items:flex-start;gap:0}.reise[data-v="3"] .spor{flex:none;width:100%}}
+@media (min-width:1000px){
+  .fest .ting>.mob6{--b:min(372px,calc((100vh - 120px)*.466))}
+  .steg.seks{grid-template-columns:repeat(3,1fr)}
+  .resten .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(40px,5.5vw,80px);align-items:center}
+  .resten ul{margin-top:0}
+}
+@media (max-width:899px){.film{clip-path:none}}
+@media (max-width:350px){.reise[data-v="3"] .linja b{font-size:14px;letter-spacing:-.03em}}
+@media (max-width:599px){.panel{min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px)}}
+@media (min-width:600px) and (max-width:759px){
+  .panel{min-height:0;box-shadow:0 40px 60px -30px rgba(74,31,46,.4)}
+  .ni{gap:0 14px;padding-block:6px 10px}.ni a{gap:13px;min-height:78px;margin-inline:0;padding:6px 0}
+  .ni img{width:48px;height:48px;border-radius:15px}.ni b{font-size:20px}.ni span{font-size:15.5px;line-height:1.25}
+  .nibunn{gap:38px;padding-block:10px 18px}
+}
+@media (max-width:599px){
+  .ni{display:block;padding-block:0 4px}
+  .ni a{min-height:62px;gap:15px;margin:0;padding:6px 0;border-radius:0}
+  .ni li+li{border-top:1px solid #EBDFC8}
+  .ni img{width:46px;height:46px;border-radius:14px}
+  .ni b{font-size:20px;margin-bottom:1px}.ni span{font-size:16px;line-height:1.25}
+  .nibunn{padding-block:8px 60px}
+  .veier{display:block}.veier a{display:flex;width:fit-content}
+}
+/* Bare det engelske: navnet på kortet er selv det store, og flagget står uten ord */
+.krone7{display:flex}.krone7 svg{width:30px;height:30px}
+.krone7+.kr7{margin-top:10px!important}
+.k7 h3.kr7{display:block;font-family:Outfit,system-ui,sans-serif;font-weight:200;font-size:84px;line-height:1;letter-spacing:-.05em;margin-top:0}
+.k7:first-child h3.kr7{margin-top:40px}
+@media (max-width:899px){.k7 h3.kr7{font-size:min(76px,calc(var(--vw)*19))}.k7:first-child h3.kr7{margin-top:0}}
+.styr.liten,.veier{text-wrap:balance}
+@media (min-width:1280px){.kort7{grid-template-columns:372px minmax(0,1fr)}.vink7 .li7{column-gap:12px}}
+@media (max-width:359px){.bunn a{line-height:1.25}.bunn{font-size:15px}}
+/* Tysk, spansk, svensk og dansk: kortere bunn, og lange ord får dele seg på smale skjermer */
+.kortbunn .lenker{justify-content:flex-start}
+@media (max-width:350px){html[lang=es] .topp{font-size:13px}html[lang=es] .topp .hent{padding:0 8px}html[lang=es] .topp nav{gap:6px}}
+@media (max-width:350px){.imorgen li{gap:12px}.imorgen .tynn{font-size:22px;width:2.8em;flex:none}.imorgen b{font-size:18px}}
+
+.sprak{position:relative;display:inline-flex!important}
+.sprak summary{display:inline-flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.sprak summary::-webkit-details-marker{display:none}
+.sprak summary svg:last-child{transition:transform .3s var(--ut)}.sprak[open] summary svg:last-child{transform:rotate(180deg)}
+.sprak ul{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;padding:8px;border-radius:22px;background:#fff;color:#34141F;box-shadow:0 24px 50px -18px rgba(52,20,31,.45);z-index:40}
+.sprak li a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:46px;padding:0 16px;border-radius:15px;font-size:17px;font-weight:400;white-space:nowrap}
+.sprak li a[aria-current]{font-weight:600}
+.sprak li a:focus-visible{outline-offset:-3px}
+@media (hover:hover){.topp nav>.sprak:hover{text-decoration:none}.sprak li a:hover{background:#F8EEF0}}
+.topp nav>.sprak[open]{opacity:1}
+@media (max-width:899px){.sprak .helt,.sprak summary svg:last-child{display:none}.sprak summary{min-width:44px;justify-content:center}.sprak summary svg{width:24px;height:24px}}
+@media (max-width:599px){.topp{padding-right:10px;gap:10px}.topp nav{gap:clamp(8px,3.2vw,18px)}.topp .hent{padding:0 14px}.topp nav>.sprak{margin-left:-6px}.sprak ul{right:6px}}
+@media (max-width:429px){.topp .funk svg{display:none}}
+@media (max-width:374px){.topp{font-size:15px;gap:6px}.topp nav{gap:9px}.topp .hent{padding:0 12px}.topp nav>.sprak{margin-left:-7px}}
+@media (max-width:350px){.topp{font-size:14px;padding-left:12px;padding-right:4px}.topp .merke{min-width:36px}.topp .merke svg{width:30px;height:30px}.topp nav{gap:8px}.topp .hent{padding:0 10px}.sprak summary{min-width:38px}.sprak ul{right:8px}}
+</style>
+</head>
+<body>
+<header class="topp">
+  <a class="merke fg" href="#forsiden" aria-label="Aulna, zur Startseite"><svg viewBox="0 0 1024 1024" width="40" height="40" style="border-radius:10px;flex:none" aria-hidden="true"><rect width="1024" height="1024" fill="#76384D"></rect><g transform="translate(512 504) scale(1.25) translate(-512 -504)"><path d="M350 430 L512 296 L674 430 V662 A50 50 0 0 1 624 712 H400 A50 50 0 0 1 350 662 Z" fill="#FFF3E3" stroke="#FFF3E3" stroke-width="58" stroke-linejoin="round"></path><path d="M284 484 L512 296 L740 484" fill="none" stroke="#FFF3E3" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"></path><path d="M0 52 C-40 24 -58 4 -58 -20 C-58 -39 -44 -52 -26 -52 C-14 -52 -5 -45 0 -35 C5 -45 14 -52 26 -52 C44 -52 58 -39 58 -20 C58 4 40 24 0 52 Z" transform="translate(512 578) scale(1.45)" fill="#76384D"></path></g></svg><span>Aulna</span></a>
+  <nav aria-label="Hauptmenü"><button class="funk" type="button" data-meny aria-expanded="false" aria-controls="panel">Funktionen <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><a href="#priser">Preise</a><a class="hent" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.com%26utm_medium%3Dweb%26utm_campaign%3Dforside-de">Laden</a><details class="sprak"><summary aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9s-1.300 6.500-3.800 9c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"></path></svg><span class="helt">Deutsch</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"></path></svg></summary><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/de/" lang="de" hreflang="de" aria-current="true">Deutsch<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#76384D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/sv/" lang="sv" hreflang="sv">Svenska</a></li><li><a href="/da/" lang="da" hreflang="da">Dansk</a></li><li><a href="https://aulna.no/" lang="nb" hreflang="nb">Norsk</a></li></ul></details></nav>
+</header>
+<div class="panel" id="panel"><div class="in"><ul class="ni"><li><a href="#henter"><img src="/side/de/t-henter.webp" width="240" height="240" alt=""><span><b>Kalender</b>Wer holt ab?</span></a></li><li><a href="#mangler"><img src="/side/de/t-mangler.webp" width="240" height="240" alt=""><span><b>Einkaufsliste</b>Was fehlt uns?</span></a></li><li><a href="#brevet"><img src="/side/de/t-brevet.webp" width="240" height="240" alt=""><span><b>Elternbriefe</b>Was stand im Elternbrief?</span></a></li><li><a href="#onsker"><img src="/side/de/t-onsker.webp" width="240" height="240" alt=""><span><b>Wunschlisten</b>Was wünscht sich Ella?</span></a></li><li><a href="#tennene"><img src="/side/de/t-tennene.webp" width="240" height="240" alt=""><span><b>Routinen</b>Sind die Zähne geputzt?</span></a></li><li><a href="#middag"><img src="/side/de/t-middag.webp" width="240" height="240" alt=""><span><b>Abendessen</b>Was gibt’s heute Abend?</span></a></li><li><a href="#dunken"><img src="/side/de/t-dunken.webp" width="240" height="240" alt=""><span><b>Aufgaben</b>Wann muss die Tonne raus?</span></a></li><li><a href="#filmen"><img src="/side/de/t-filmen.webp" width="240" height="240" alt=""><span><b>Gemeinsame Ziele</b>Wann ist Filmabend?</span></a></li><li><a href="#bursdagen"><img src="/side/de/t-bursdagen.webp" width="240" height="240" alt=""><span><b>Einladungen</b>Wer kommt zum Geburtstag?</span></a></li></ul><p class="nibunn"><a href="#funksjoner">Alle Funktionen ansehen</a></p></div></div>
+<main class="f1" id="forsiden">
+  <div class="reise" data-v="3">
+    <div class="bak3" aria-hidden="true"></div>
+    <div class="toppluft"></div>
+    <div class="hode h3"><h1>Ein ganz normaler Dienstag</h1><p class="stor3 tynn" aria-hidden="true"><span class="vis" data-i="0">07:10</span><span data-i="1">10:20</span><span data-i="2">16:00</span><span data-i="3">16:40</span><span data-i="4">17:30</span><span data-i="5">19:30</span><span data-i="6">21:00</span></p><p class="set3" aria-hidden="true"><span class="vis" data-i="0">Alle kennen den Plan</span><span data-i="1">Oma hat ein Geschenk</span><span data-i="2">Sara holt Ella ab</span><span data-i="3">Jonas kauft Milch</span><span data-i="4">Es gibt Tacos</span><span data-i="5">Zähne, Buch, Bett</span><span data-i="6">Und dann ist Mittwoch</span></p><p class="led">Aulna ist ein Familienkalender mit Einkaufsliste und Essensplan.</p><div class="hkn"><a class="play" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.com%26utm_medium%3Dweb%26utm_campaign%3Dforside-de" style="--h:58px"><img src="/side/de/play.png" alt="Aulna bei Google Play herunterladen"></a><span class="norsk"><svg viewBox="0 0 22 16" width="22" height="16" style="border-radius:2px;flex:none" aria-hidden="true"><path fill="#BA0C2F" d="M0 0h22v16H0z"></path><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"></path><path fill="#00205B" d="M7 0h2v16H7zM0 7h22v2H0z"></path></svg></span></div></div>
+    <div class="film"><div class="filmrom"><div class="mob6"><div class="sk6"><video id="film" muted loop playsinline preload="auto" poster="/side/de/film-start.webp" src="/side/de/dagen.mp4" width="720" height="1558" aria-label="Aulna an einem Dienstag, von 7:10 bis 21:00 Uhr. Der Film hat keinen Ton."></video></div></div><button class="pause" type="button" aria-label="Film anhalten"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="pa" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path><path class="sp" d="M8 5l11 7-11 7z" fill="currentColor"></path></svg></button></div></div>
+    <nav class="linja" aria-label="Zu einer Uhrzeit springen"><ol><li class="na" data-i="0"><a href="#kl-0710"><b class="tynn">07:10</b><span class="spor"><i></i></span><span class="ord">Badesachen</span></a></li><li data-i="1"><a href="#kl-1020"><b class="tynn">10:20</b><span class="spor"><i></i></span><span class="ord">Oma</span></a></li><li data-i="2"><a href="#kl-1600"><b class="tynn">16:00</b><span class="spor"><i></i></span><span class="ord">Abholen</span></a></li><li data-i="3"><a href="#kl-1640"><b class="tynn">16:40</b><span class="spor"><i></i></span><span class="ord">Milch</span></a></li><li data-i="4"><a href="#kl-1730"><b class="tynn">17:30</b><span class="spor"><i></i></span><span class="ord">Tacos</span></a></li><li data-i="5"><a href="#kl-1930"><b class="tynn">19:30</b><span class="spor"><i></i></span><span class="ord">Bettzeit</span></a></li><li data-i="6"><a href="#kl-2100"><b class="tynn">21:00</b><span class="spor"><i></i></span><span class="ord">Mittwoch</span></a></li></ol></nav>
+    <div class="dag">
+    <div class="urspor" aria-hidden="true"><div class="ur tynn"><span>07:10</span></div></div>
+    
+    <section class="tid forste" id="kl-0710" data-min="430" style="--f:#DCE7D5;--k:#23392C">
+      <div class="txt"><p class="klokke tynn">07:10</p><h2>Die Badesachen sind im Ranzen.</h2><p class="br">Das stand im Elternbrief. Am Sonntag habt ihr ihn fotografiert, und seitdem steht es im Kalender.</p></div>
+      <div class="ting"><div class="b4" id="scenebrev" data-trinn="0"><div class="ark4"><span class="lys4" aria-hidden="true"></span><p class="bt">Elternbrief 4A</p><p>Liebe Eltern, das steht im Januar und Februar an.</p><p><mark style="--m:#FFE27A;--d:0">Ab dem 19. Januar jeden Dienstag Schwimmen um 13:15 Uhr. Bitte Badesachen und Handtuch mitgeben.</mark></p><p><mark style="--m:#F7B9C7;--d:1">Elternabend am Mittwoch, 20. Januar, um 18 Uhr im Klassenzimmer.</mark></p><p><mark style="--m:#A9D9EC;--d:2">Am Freitag, 29. Januar, ist schulfrei.</mark></p><p><mark style="--m:#FFC58F;--d:3">Bitte bis 22. Januar zur Klassenfahrt anmelden.</mark></p><p>Viele Grüße, Frau Berger</p></div><ul class="bill4"><li style="--m:#FFE27A;--d:0"><div class="bil4"><span class="stubb4"><b class="tynn">19</b><small>Januar</small></span><span class="tekst4"><b>Schwimmen</b><small>Jeden Dienstag 13:15</small></span></div></li><li style="--m:#F7B9C7;--d:1"><div class="bil4"><span class="stubb4"><b class="tynn">20</b><small>Januar</small></span><span class="tekst4"><b>Elternabend</b><small>Um 18:00 Uhr</small></span></div></li><li style="--m:#A9D9EC;--d:2"><div class="bil4"><span class="stubb4"><b class="tynn">29</b><small>Januar</small></span><span class="tekst4"><b>Schulfrei</b><small>Ganztägig</small></span></div></li><li style="--m:#FFC58F;--d:3"><div class="bil4"><span class="stubb4"><b class="tynn">22</b><small>Januar</small></span><span class="tekst4"><b>Klassenfahrt</b><small>Letzter Anmeldetag</small></span></div></li></ul></div><div class="styr b4styr"><button class="knapp" type="button" id="ta-bilde"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"></path></svg><span>Brief fotografieren</span></button></div></div>
+    </section>
+    
+    <section class="tid " id="kl-1020" data-min="620" style="--f:#CDE6EE;--k:#12323E">
+      <div class="txt"><p class="klokke tynn">10:20</p><h2>Oma weiß, was Ella sich wünscht.</h2><p class="br">Sie hat einen Link zur Wunschliste bekommen. Sie braucht weder die App noch ein Konto, und niemand kauft etwas doppelt.</p><p class="styr liten">Tippt auf einen Wunsch, dann antwortet Oma. Ella sieht das nicht.</p></div>
+      <div class="ting"><div class="prat"><p class="boble ut">Hier ist Ellas Liste</p><div class="bilh onsker"><div class="tre"><button class="onske" type="button" style="--f:#E3F0E6" data-svar="Dann kaufe ich das Fernglas" aria-pressed="true" aria-label="Fernglas"><svg viewBox="0 0 100 80" height="68%" aria-hidden="true"><path d="M22 16h18l4 14v34a10 10 0 0 1-10 10H18A10 10 0 0 1 8 64V44zM78 16H60l-4 14v34a10 10 0 0 0 10 10h16a10 10 0 0 0 10-10V44z" fill="#2F5A43"></path><path d="M44 30h12v18H44z" fill="#1D4A33"></path><path d="M22 8h18v9H22zM60 8h18v9H60z" fill="#1D4A33"></path><circle cx="26" cy="60" r="9" fill="#CFE6D8"></circle><circle cx="74" cy="60" r="9" fill="#CFE6D8"></circle></svg><span class="hk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span></button><button class="onske" type="button" style="--f:#FBE3D3" data-svar="Dann kaufe ich die Ski" aria-pressed="false" aria-label="Ski"><svg viewBox="0 0 100 100" height="80%" aria-hidden="true"><g transform="rotate(14 50 50)"><path d="M38 96V20c0-9 3-15 7-15s4 6 4 15v76z" fill="#C8664B"></path><path d="M38 48h11v16H38z" fill="#6B2E0C"></path></g><g transform="rotate(-10 50 50)"><path d="M54 96V20c0-9 3-15 7-15s4 6 4 15v76z" fill="#E0835F"></path><path d="M54 48h11v16H54z" fill="#6B2E0C"></path></g></svg><span class="hk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span></button><button class="onske" type="button" style="--f:#E7DFF7" data-svar="Dann kaufe ich das Buch über Wale" aria-pressed="false" aria-label="Ein Buch über Wale"><svg viewBox="0 0 84 100" height="78%" aria-hidden="true"><path d="M8 4h64a6 6 0 0 1 6 6v80a6 6 0 0 1-6 6H8z" fill="#5B3C94"></path><path d="M8 4h9v92H8a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5" fill="#3C2470"></path><path d="M26 56c0-12 9-19 20-19 13 0 20 9 20 18 0 7-7 11-19 11-13 0-21-3-21-10" fill="#E2D7F5"></path><path d="M27 52c-5-1-8-5-8-10 4 0 6 1 8 4 1-4 3-6 7-7 1 5-1 10-7 13" fill="#E2D7F5"></path><circle cx="56" cy="51" r="2" fill="#3C2470"></circle><path d="M30 78h32M30 85h20" stroke="#C7B2EE" stroke-width="3" stroke-linecap="round"></path></svg><span class="hk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span></button></div><div class="under"><b>Ella wünscht sich</b><span>Fernglas, Ski und ein Buch über Wale</span></div></div><div class="inn"><span class="pers" style="--p:44px;background:#CFE6D8;color:#1D4A33" aria-hidden="true">O</span><p class="boble" id="mormorsvar" aria-live="polite">Dann kaufe ich das Fernglas</p></div></div></div>
+    </section>
+    
+    <section class="tid " id="kl-1600" data-min="960" style="--f:#F6CFD8;--k:#4A1F2E">
+      <div class="txt"><p class="klokke tynn">16:00</p><h2 id="hentertittel" aria-live="polite">Sara holt ab.</h2><p class="br">Es steht im Kalender, also muss niemand fragen. Tauscht ihr, seht ihr es beide sofort.</p><div class="styr"><small id="hvem" style="margin-bottom:8px">Wer holt ab?</small><div class="valg" id="hentere" role="group" aria-labelledby="hvem"><button type="button" data-navn="Sara" aria-pressed="true"><span class="pers" style="--p:34px;background:#C9D3F5;color:#1E2A5A" aria-hidden="true">S</span>Sara</button><button type="button" data-navn="Jonas" aria-pressed="false"><span class="pers" style="--p:34px;background:#E2D7F5;color:#3C2470" aria-hidden="true">J</span>Jonas</button></div></div></div>
+      <div class="ting"><div class="mob6 hentetlf"><div class="sk6"><img class="vis" src="/side/de/s-familie.webp" width="900" height="1948" data-navn="Sara" alt="Der Familienkalender am Dienstag, 19. Januar. Sara holt Ella um 16 Uhr ab." loading="lazy"><img src="/side/de/s-familie-j.webp" width="900" height="1948" data-navn="Jonas" alt="Derselbe Tag, jetzt holt Jonas Ella ab." loading="lazy"><span class="pekrom"><span class="pek" style="left:94.9%;top:57.6%"></span></span></div></div></div>
+    </section>
+    
+    <section class="tid " id="kl-1640" data-min="1000" style="--f:#FFD3A8;--k:#4B260E">
+      <div class="txt"><p class="klokke tynn">16:40</p><h2 id="varetittel" aria-live="polite">Die Milch ist gekauft.</h2><p class="br">Jonas hakt im Laden ab. Sara sieht es zu Hause und kauft keine zweite.</p></div>
+      <div class="ting"><div class="bilh lapp"><header><b class="fg">Einkaufsliste</b><span id="igjen" aria-live="polite">Noch 2</span></header><ul><li><button class="vare" type="button" role="checkbox" aria-checked="true"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span><span class="n">Milch</span><span class="pers" style="--p:30px;background:#E2D7F5;color:#3C2470" aria-hidden="true">J</span></button></li><li><button class="vare" type="button" role="checkbox" aria-checked="true"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span><span class="n">Tortillas</span><span class="pers" style="--p:30px;background:#E2D7F5;color:#3C2470" aria-hidden="true">J</span></button></li><li><button class="vare" type="button" role="checkbox" aria-checked="true"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span><span class="n">Hackfleisch</span><span class="pers" style="--p:30px;background:#E2D7F5;color:#3C2470" aria-hidden="true">J</span></button></li><li><button class="vare" type="button" role="checkbox" aria-checked="true"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span><span class="n">Geriebener Käse</span><span class="pers" style="--p:30px;background:#E2D7F5;color:#3C2470" aria-hidden="true">J</span></button></li><li><button class="vare" type="button" role="checkbox" aria-checked="false"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span><span class="n">Gurke</span><span class="pers" style="--p:30px;background:#E2D7F5;color:#3C2470" aria-hidden="true">J</span></button></li><li><button class="vare" type="button" role="checkbox" aria-checked="false"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span><span class="n">Bananen</span><span class="pers" style="--p:30px;background:#E2D7F5;color:#3C2470" aria-hidden="true">J</span></button></li></ul></div></div>
+    </section>
+    
+    <section class="tid mat" id="kl-1730" data-min="1050" style="--f:#241A1C;--k:#FFFFFF">
+      <div class="foto"><img src="/side/felles/taco.webp" width="1536" height="1024" data-b="taco" alt="" class="vis" loading="lazy"><img src="/side/felles/laks.webp" width="1536" height="1024" data-b="laks" alt="" loading="lazy"><img src="/side/felles/suppe.webp" width="1536" height="1024" data-b="suppe" alt="" loading="lazy"><img src="/side/felles/pizza.webp" width="1536" height="1024" data-b="pizza" alt="" loading="lazy"><img src="/side/felles/kjottkaker.webp" width="1536" height="1024" data-b="kjottkaker" alt="" loading="lazy"></div><div class="txt"><p class="klokke tynn">17:30</p><h2 id="rett" aria-live="polite">Es gibt Tacos.</h2><p class="br">Das habt ihr am Sonntag entschieden. Die Zutaten standen auf der Einkaufsliste, und das Rezept liegt in Aulna.</p><div class="styr"><small id="annet">Lieber etwas anderes?</small><div class="retter" role="group" aria-labelledby="annet"><button type="button" data-b="taco" data-rett="Tacos" aria-label="Tacos" aria-pressed="true" style="background-image:url(/side/felles/taco-s.webp)"></button><button type="button" data-b="laks" data-rett="Lachs" aria-label="Lachs" aria-pressed="false" style="background-image:url(/side/felles/laks-s.webp)"></button><button type="button" data-b="suppe" data-rett="Suppe" aria-label="Suppe" aria-pressed="false" style="background-image:url(/side/felles/suppe-s.webp)"></button><button type="button" data-b="pizza" data-rett="Pizza" aria-label="Pizza" aria-pressed="false" style="background-image:url(/side/felles/pizza-s.webp)"></button><button type="button" data-b="kjottkaker" data-rett="Frikadellen" aria-label="Frikadellen" aria-pressed="false" style="background-image:url(/side/felles/kjottkaker-s.webp)"></button></div></div></div>
+      <div class="ting"></div>
+    </section>
+    
+    <section class="tid " id="kl-1930" data-min="1170" style="--f:#E2D7F5;--k:#33205E">
+      <div class="txt"><p class="klokke tynn">19:30</p><h2 id="natta" aria-live="polite">Schlafanzug, Zähne, Buch, gute Nacht.</h2><p class="br">Der Babysitter kann die ganze Abendroutine als Nachricht bekommen.</p></div>
+      <div class="ting"><div class="steg seks"><button class="bilh" type="button" role="checkbox" aria-checked="true"><span class="o"><span class="tynn" aria-hidden="true">1</span><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span></span><span class="u">Schlafanzug</span></button><button class="bilh" type="button" role="checkbox" aria-checked="true"><span class="o"><span class="tynn" aria-hidden="true">2</span><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span></span><span class="u">Zähneputzen</span></button><button class="bilh" type="button" role="checkbox" aria-checked="false"><span class="o"><span class="tynn" aria-hidden="true">3</span><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span></span><span class="u">Kleidung für morgen</span></button><button class="bilh" type="button" role="checkbox" aria-checked="false"><span class="o"><span class="tynn" aria-hidden="true">4</span><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span></span><span class="u">Trinkflasche füllen</span></button><button class="bilh" type="button" role="checkbox" aria-checked="false"><span class="o"><span class="tynn" aria-hidden="true">5</span><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span></span><span class="u">Buch</span></button><button class="bilh" type="button" role="checkbox" aria-checked="false"><span class="o"><span class="tynn" aria-hidden="true">6</span><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg></span></span><span class="u">Gute Nacht</span></button></div><span class="maane" aria-hidden="true"></span></div>
+    </section>
+    
+    <section class="tid siste" id="kl-2100" data-min="1260" style="--f:#76384D;--k:#FFF3E3">
+      <div class="txt"><p class="klokke tynn">21:00</p><h2>Und dann ist Mittwoch.</h2><p class="br">Jonas bringt Ella hin und Sara holt sie ab. Das wisst ihr jetzt schon.</p></div>
+      <div class="ting"><ul class="imorgen"><li><span class="tynn">08:30</span><b>Ella bringen</b><span class="hv"><span class="pers" style="--p:34px;background:#E2D7F5;color:#3C2470" aria-hidden="true">J</span></span></li><li><span class="tynn">16:00</span><b>Ella abholen</b><span class="hv"><span class="pers" style="--p:34px;background:#C9D3F5;color:#1E2A5A" aria-hidden="true">S</span></span></li><li><span class="tynn">17:30</span><b>Poke Bowl mit Lachs</b><span class="hv"></span></li><li><span class="tynn">18:00</span><b>Elternabend</b><span class="hv"><span class="pers" style="--p:34px;background:#C9D3F5;color:#1E2A5A" aria-hidden="true">S</span><span class="pers" style="--p:34px;background:#E2D7F5;color:#3C2470" aria-hidden="true">J</span></span></li></ul></div>
+    </section>
+  </div>
+  </div>
+  <section class="resten"><div class="in"><div><h2>Und der Rest der Woche?</h2><p class="br">Ihr fragt euch bestimmt noch mehr. Auch darauf hat Aulna eine Antwort.</p><a class="knapp" href="#funksjoner">Alle Funktionen ansehen</a></div><ul><li><a href="#dunken"><img src="/side/de/t-dunken.webp" width="240" height="240" alt="" loading="lazy"><span>Wann muss die Tonne raus?</span><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13.500 5.500L20 12l-6.500 6.500"></path></svg></a></li><li><a href="#filmen"><img src="/side/de/t-filmen.webp" width="240" height="240" alt="" loading="lazy"><span>Wann ist Filmabend?</span><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13.500 5.500L20 12l-6.500 6.500"></path></svg></a></li><li><a href="#bursdagen"><img src="/side/de/t-bursdagen.webp" width="240" height="240" alt="" loading="lazy"><span>Wer kommt zum Geburtstag?</span><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13.500 5.500L20 12l-6.500 6.500"></path></svg></a></li></ul></div></section>
+  <section class="pris5 pris7" id="priser"><div class="v7 en7"><div class="inn5"><h2>Der Alltag <span style="white-space:nowrap">ist gratis</span></h2>
+<div class="kort7"><div class="k7"><h3 class="kr7">Gratis</h3><p class="om7">Für die ganze Familie, ohne Werbung</p><ul class="li7"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>Kalender, Listen und Routinen</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>Wochenplan und ganzes Kochbuch</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>Geburtstage und Wunschlisten</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>3 Elternbriefe im Monat</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>1 fertiger Essensplan im Monat</span></li></ul></div>
+<div class="k7 vink7"><div class="krone7"><svg class="krone5" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#F5B544" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.29l4.27-3.66a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29zM5 21h14"></path></svg></div><h3 class="kr7">Premium</h3><p class="om7"><span>Monatlich oder jährlich, in eurer Währung</span></p><p class="alt7">Alles aus Gratis und viel mehr:</p><ul class="li7"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>Elternbriefe, so oft ihr wollt</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>Fertiger Essensplan, jede Woche</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>Die Woche nach euren Wünschen</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>Neue Ideen, für euch gemacht</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>Rezept direkt aus einem Foto</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>Platz für 1000 eigene Rezepte</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>Bis zu 4 Erinnerungen pro Termin</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"></path></svg><span>Mehr Kalender aus Schule und Sport</span></li></ul></div></div><p class="smaa7"><span>Gratis hat eine Erinnerung pro Termin, Platz für 20 eigene Rezepte und einen Kalender aus Schule oder Sport. Der Preis gilt für alle im Haushalt. Beim Jahresabo sind für neue Abonnenten die ersten 14 Tage gratis. Ihr kündigt, wann ihr wollt. Auch das Ernährungstagebuch gehört zu Premium.</span></p></div></div></section>
+  <section class="slutt"><div class="in"><h2 class="stor">Probiert Aulna an einem ganz normalen Dienstag aus</h2><div class="bunn kortbunn"><a class="play" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.com%26utm_medium%3Dweb%26utm_campaign%3Dforside-de" style="--h:62px"><img src="/side/de/play.png" alt="Aulna bei Google Play herunterladen"></a><nav class="lenker" aria-label="Weitere Seiten"><a href="#funksjoner">Funktionen</a><a href="#priser">Preise</a><a href="/">English</a><a href="/privacy/">Datenschutz (Englisch)</a><a href="/delete-account/">Konto löschen (Englisch)</a><a href="mailto:support@aulna.com">support@aulna.com</a></nav></div></div></section>
+</main>
+<main class="f1" id="funksjoner" hidden>
+  <section class="alle6" id="a-alle"><div class="hode6"><div class="toppluft"></div><div class="hin6"><h1>Was alle zu<br>Hause fragen</h1><p>Die Antworten stehen in Aulna, und alle Erwachsenen zu Hause sehen dieselben.</p></div><div class="bilde6"><div class="mob6"><div class="sk6"><img src="/side/de/s-idag-1530.webp" width="900" height="1948" alt="Heute in Aulna: Sara holt Ella um 16:00 Uhr ab, es gibt Tacos, und bis zum Filmabend fehlen drei Stempel." fetchpriority="high"></div></div></div></div><div class="mos6"><article class="felt6 halv6" id="a-henter" style="--k:#4A1F2E;background:#F6CFD8"><h2 class="sp6">Wer holt ab?</h2><p class="svar6">Sara</p><p class="led6b">Sie holt Ella um 16:00 Uhr ab. Im Kalender seht ihr die ganze Woche, mit einer Spalte für jeden.</p><div class="bilde6"><div class="mob6"><div class="sk6"><img src="/side/de/s-familie-uke.webp" width="900" height="1948" alt="Der Familienkalender dieser Woche. Am Dienstag holt Sara Ella um 16:00 Uhr ab." loading="lazy"></div></div></div></article><article class="felt6 halv6" id="a-mangler" style="--k:#4B260E;background:#FFD3A8"><h2 class="sp6">Was fehlt uns?</h2><p class="svar6">6 Artikel</p><p class="led6b">Zu Hause und im Laden ist es dieselbe Liste, und alle können abhaken.</p><div class="bilde6"><div class="mob6"><div class="sk6"><img src="/side/de/s-handle.webp" width="900" height="1948" alt="Die Einkaufsliste mit Orangen oben. Milch, Tortillas und vier weitere Artikel fehlen." loading="lazy"></div></div></div></article><article class="felt6 stor6 to6" id="a-brevet" style="--k:#23392C;background:#DCE7D5"><h2 class="sp6">Was stand im Elternbrief?</h2><p class="svar6">3 Termine</p><p class="led6b">Fotografiert den Brief, und Aulna findet die Termine. Drei Briefe im Monat sind gratis.</p><div class="bilde6"><div class="mob6 bak6"><div class="sk6"><img src="/side/de/s-brev-valg.webp" width="900" height="1948" alt="So fängt es an: Brief fotografieren, Bilder auswählen oder Text einfügen. Drei sind jeden Monat gratis." loading="lazy"></div></div><div class="mob6"><div class="sk6"><img src="/side/de/s-brev.webp" width="900" height="1948" alt="Der Brief ist gelesen: Schwimmen, Elternabend und ein schulfreier Tag." loading="lazy"></div></div></div></article><article class="felt6 halv6" id="a-onsker" style="--k:#12323E;background:#CDE6EE"><h2 class="sp6">Was wünscht sich Ella?</h2><p class="svar6">Ski</p><p class="led6b">Und ein Buch über Wale. Oma öffnet die Liste über einen Link und sieht, was schon gekauft ist.</p><div class="bilde6"><div class="mob6"><div class="sk6"><img src="/side/de/s-gaver.webp" width="900" height="1948" alt="Ellas Wunschliste mit Ski, einem Buch über Wale, Kamera, Rucksack, Schlittschuhen und Fernglas." loading="lazy"></div></div></div></article><article class="felt6 halv6" id="a-tennene" style="--k:#33205E;background:#E2D7F5"><h2 class="sp6">Sind die Zähne geputzt?</h2><p class="svar6">Ja</p><p class="led6b">Die Abendroutine hat sechs Schritte, und ihr seht, was erledigt ist.</p><div class="bilde6"><div class="mob6"><div class="sk6"><img src="/side/de/s-rutine.webp" width="900" height="1948" alt="Ellas Abendroutine. Schlafanzug und Zähneputzen sind erledigt, vier Schritte fehlen noch." loading="lazy"></div></div></div></article><article class="felt6 stor6 to6" id="a-middag" style="--k:#FFFFFF;background:#241A1C"><h2 class="sp6">Was gibt’s heute Abend?</h2><p class="svar6">Tacos</p><p class="led6b">Die Woche steht, mit Bildern und Rezepten. Eine Woche im Monat plant Aulna gratis für euch.</p><div class="bilde6"><div class="mob6 bak6"><div class="sk6"><img src="/side/de/s-oppskrift.webp" width="900" height="1948" alt="Das Taco-Rezept mit Bild, Zeit und Nährwerten." loading="lazy"></div></div><div class="mob6"><div class="sk6"><img src="/side/de/s-mat.webp" width="900" height="1948" alt="Der Wochenplan mit Tacos heute Abend, Poke Bowl morgen und Hühnersuppe am Donnerstag." loading="lazy"></div></div></div></article><article class="felt6 halv6" id="a-dunken" style="--k:#14402C;background:#CDE9D8"><h2 class="sp6">Wann muss die Tonne raus?</h2><p class="svar6">20 Uhr</p><p class="led6b">Heute Abend muss das Altpapier raus. Aulna erinnert euch jede Woche daran und sagt Bescheid, wenn ein Pass abläuft.</p><div class="bilde6"><div class="mob6"><div class="sk6"><img src="/side/de/s-todo.webp" width="900" height="1948" alt="Die gemeinsame Liste. Das Altpapier muss heute um 20:00 Uhr raus, und Jonas macht das." loading="lazy"></div></div></div></article><article class="felt6 halv6" id="a-filmen" style="--k:#FFF1E2;background:#5E3049"><h2 class="sp6">Wann ist Filmabend?</h2><p class="svar6">Freitag</p><p class="led6b">Euch fehlen nur noch drei Stempel. Jede Aufgabe bringt einen, und für die volle Karte gibt es die Belohnung.</p><div class="bilde6"><div class="mob6"><div class="sk6"><img src="/side/de/s-maal.webp" width="900" height="1948" alt="Das gemeinsame Ziel ist der Filmabend am Freitag, mit 7 von 10 Stempeln." loading="lazy"></div></div></div></article><article class="felt6 stor6 to6" id="a-bursdagen" style="--k:#0B1B5E;background:#D9E1FB"><h2 class="sp6">Wer kommt zum Geburtstag?</h2><p class="svar6">8 kommen</p><p class="led6b">Die Gäste bekommen eine Einladung und antworten über einen Link, ohne die App.</p><div class="bilde6"><div class="mob6 bak6"><div class="sk6"><img src="/side/de/s-fest.webp" width="900" height="1948" alt="Die Einladung für die Gäste, mit Wimpelkette und Antwortknopf." loading="lazy"></div></div><div class="mob6"><div class="sk6"><img src="/side/de/s-bursdag.webp" width="900" height="1948" alt="Ella wird in drei Wochen 10. Acht kommen, einer kann nicht." loading="lazy"></div></div></div></article></div></section>
+  <section class="slutt"><div class="in"><h2 class="stor">Also, wer holt morgen ab?</h2><p class="veier">Der Alltag ist für die ganze Familie gratis.<a href="#priser">Preise ansehen</a><a href="#forsiden">Einen normalen Dienstag ansehen</a></p><div class="bunn kortbunn"><a class="play" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.com%26utm_medium%3Dweb%26utm_campaign%3Dforside-de" style="--h:62px"><img src="/side/de/play.png" alt="Aulna bei Google Play herunterladen"></a><nav class="lenker" aria-label="Weitere Seiten"><a href="#funksjoner">Funktionen</a><a href="#priser">Preise</a><a href="/">English</a><a href="/privacy/">Datenschutz (Englisch)</a><a href="/delete-account/">Konto löschen (Englisch)</a><a href="mailto:support@aulna.com">support@aulna.com</a></nav></div></div></section>
+</main>
+<script>
+const FELT = ["henter", "mangler", "brevet", "onsker", "tennene", "middag", "dunken", "filmen", "bursdagen"], START = [0.0, 2.46, 5.86, 8.56, 11.56, 14.56, 17.16], LENGDE = 20.1, FARGER = [["#DCE7D5", "#23392C"], ["#CDE6EE", "#12323E"], ["#F6CFD8", "#4A1F2E"], ["#FFD3A8", "#4B260E"], ["#241A1C", "#FFFFFF"], ["#E2D7F5", "#33205E"], ["#76384D", "#FFF3E3"]];
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const rolig = matchMedia('(prefers-reduced-motion:reduce)');
+  const vent = (ms) => new Promise((ferdig) => setTimeout(ferdig, rolig.matches ? 0 : ms));
+  const prikker = '<span class="prikker" role="img" aria-label="Schreibt"><i></i><i></i><i></i></span>';
+  const trykket = (knapper, valgt) => knapper.forEach((k) => k.setAttribute('aria-pressed', k === valgt));
+  const myk = (x) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 - 2 * v); };
+
+  /* ---------------------------------------- Menyen, den samme på begge sidene */
+  const topp = $('.topp'), panel = $('.panel'), menyknapp = $('[data-meny]');
+  let apnetVed = 0;
+  const apen = () => panel.classList.contains('apen');
+  function settMeny(apne) {
+    topp.classList.toggle('apen', apne);
+    panel.classList.toggle('apen', apne);
+    menyknapp.setAttribute('aria-expanded', apne);
+    apnetVed = scrollY;
+  }
+  const lukkMeny = () => { if (apen()) settMeny(false); };
+  menyknapp.addEventListener('click', () => settMeny(!apen()));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && apen()) { menyknapp.focus(); lukkMeny(); } });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.panel,[data-meny]')) lukkMeny(); });
+
+  /* ---------------------------------------- Filmen på forsiden */
+  const sider = { forsiden: $('#forsiden'), funksjoner: $('#funksjoner') };
+  let side = 'forsiden';
+  const film = $('#film'), filmen = $('.film'), linja = $('.linja'), dag = $('.dag'), reise = $('.reise');
+  let stoppet = rolig.matches;
+  function spill() {
+    filmen.classList.toggle('stoppet', stoppet);
+    $('.pause').setAttribute('aria-label', stoppet ? 'Film abspielen' : 'Film anhalten');
+    if (stoppet || side !== 'forsiden') film.pause();
+    else film.play().catch((feil) => { if (feil.name === 'NotAllowedError') { stoppet = true; spill(); } });
+  }
+  $('.pause').addEventListener('click', () => { stoppet = !stoppet; spill(); });
+
+  /* ---------------------------------------- Dagen */
+  const tider = $$('.tid', dag), minutter = tider.map((t) => +t.dataset.min), ur = $('.ur span', dag);
+  const bred = matchMedia('(min-width:1000px) and (min-height:620px)'), smal = matchMedia('(max-width:899px)');
+  const klokke = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m) % 60).padStart(2, '0')}`;
+  const stopp = $$('.linja li');
+  // linjeFast er så langt før dagen linjen setter seg fast. linjeLim er nederste kant av det som dekker toppen av skjermen.
+  let dagTopp = 0, hoyde = 1, aktiv = -1, linjeLim = 0, linjeTopp = 0, linjeFast = 0;
+  const fest = () => dag.classList.contains('fest');
+  // På mobil står linjen helt øverst, på PC under filmen.
+  function plasserLinjen() { if (smal.matches) $('.toppluft', reise).after(linja); else filmen.after(linja); }
+
+  /* Overskriftene og svarene som skifter, har alltid plass til den lengste teksten. Da flytter ingenting seg når dere trykker. */
+  const LENGST = { mormorsvar: 'Dann kaufe ich das Buch über Wale', hentertittel: 'Jonas holt ab.', varetittel: 'Die Milch ist gekauft.', rett: 'Es gibt Frikadellen.', natta: 'Schlafanzug, Zähne, Buch, gute Nacht.' };
+  let maltBredde = 0;
+  function settAvPlass() {
+    for (const id in LENGST) {
+      const el = document.getElementById(id), kopi = el.cloneNode();
+      ['id', 'style', 'aria-live'].forEach((a) => kopi.removeAttribute(a));
+      kopi.textContent = LENGST[id];
+      el.replaceWith(kopi);
+      const plass = kopi.offsetHeight;
+      el.classList.toggle('to', plass > parseFloat(getComputedStyle(kopi).lineHeight) * 1.5);
+      kopi.replaceWith(el);
+      (id === 'mormorsvar' ? el.parentElement : el).style.minHeight = plass + 'px';
+    }
+  }
+
+  /* Menyen har fargen til feltet rett under. Venstre og høyre side måles hver for seg, for på PC kan to felt ligge ved siden av hverandre. */
+  const KREM = ['#FFFBF2', '#4A1F2E'], farger = (t) => [t.style.getPropertyValue('--f'), t.style.getPropertyValue('--k')];
+  let felter = [], toppHoyde = 72, under = tider[0];
+  function grunnfarge() {
+    if (side === 'funksjoner') return KREM;
+    return linja.classList.contains('oppe') ? farger(fest() ? tider[Math.max(0, aktiv)] : under) : FARGER[Math.max(0, filmNa)];
+  }
+  function fargMenyen() {
+    if (apen() && Math.abs(scrollY - apnetVed) > 60) lukkMeny();
+    topp.classList.toggle('nede', scrollY > 8);
+    topp.classList.toggle('idag', side === 'forsiden' && linja.classList.contains('oppe'));
+    const y = toppHoyde + 1, ved = (x) => felter.filter(({ el }) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y && r.left <= x && r.right > x; }).pop()?.farger;
+    [['v', 0.25], ['h', 0.75]].forEach(([s, del]) => {
+      const [f, k] = ved(innerWidth * del) ?? grunnfarge();
+      topp.style.setProperty('--m' + s, f);
+      topp.style.setProperty('--k' + s, k);
+    });
+  }
+
+  function mal() {
+    toppHoyde = parseFloat(getComputedStyle(document.body).getPropertyValue('--topp'));
+    document.body.style.setProperty('--navb', $('nav', topp).offsetWidth + 'px');
+    felter = $$('.felt6,.resten,.pris5,.vin7,.slutt', sider[side]).map((el) => { const s = getComputedStyle(el); return { el, farger: [el.matches('.vin7') ? '#45203A' : s.backgroundColor, s.color] }; });
+    if (side === 'forsiden') malDagen();
+    rull();
+  }
+  function malDagen() {
+    if (maltBredde !== innerWidth) { maltBredde = innerWidth; settAvPlass(); }
+    dag.classList.toggle('fest', bred.matches && !rolig.matches);
+    hoyde = innerHeight;
+    dagTopp = dag.getBoundingClientRect().top + scrollY;
+    linjeTopp = parseFloat(getComputedStyle(linja).top);
+    linjeFast = linja.offsetHeight + linjeTopp;
+    linjeLim = smal.matches ? linjeFast : toppHoyde;
+    aktiv = -1;
+  }
+  /* p er hvor langt dagen er kommet: 0 er 07:10, 6 er 21:00 og 7 er slutten. */
+  let sistP = NaN, sistNa = -1;
+  function tegnLinjen(p, na) {
+    if (p === sistP && na === sistNa) return;
+    sistP = p; sistNa = na;
+    stopp.forEach((li, i) => {
+      li.style.setProperty('--g', Math.min(1, Math.max(0, p - i)).toFixed(3));
+      li.classList.toggle('na', i === na);
+      li.classList.toggle('gjort', i < na);
+      if (i === na) $('a', li).setAttribute('aria-current', 'step'); else $('a', li).removeAttribute('aria-current');
+    });
+  }
+  function fargeLinjen(f, k) { linja.style.setProperty('--lf', f); linja.style.setProperty('--lk', k); }
+  function farge() {
+    const [f, k] = farger(tider[Math.max(0, aktiv)]);
+    dag.style.setProperty('--nf', f); dag.style.setProperty('--nk', k);
+    if (linja.classList.contains('oppe')) fargeLinjen(f, k);
+  }
+  function rull() {
+    if (side === 'forsiden') rullDagen();
+    fargMenyen();
+  }
+  function rullDagen() {
+    const iDagen = scrollY >= dagTopp - linjeFast - 2;
+    linja.classList.toggle('oppe', iDagen);
+    linja.classList.toggle('ute', iDagen && reise.getBoundingClientRect().bottom < linjeFast - 1);
+    linja.classList.toggle('limt', scrollY > 4 && linja.getBoundingClientRect().top <= linjeTopp + 1);
+    if (fest()) {
+      const p = Math.min(tider.length - 1, Math.max(0, (scrollY - dagTopp) / hoyde));
+      const i = Math.round(p), fra = Math.floor(p), neste = Math.min(fra + 1, tider.length - 1), del = myk((p - fra - 0.22) / 0.56);
+      ur.textContent = klokke(Math.round(minutter[fra] + (minutter[neste] - minutter[fra]) * del));
+      if (i !== aktiv) { aktiv = i; tider.forEach((t, n) => t.classList.toggle('aktiv', n === i)); farge(); }
+      if (iDagen) tegnLinjen(fra + del + Math.min(1, Math.max(0, (scrollY - dagTopp) / hoyde - (tider.length - 1)) * 2), i);
+    } else if (iDagen) {
+      const y = linjeLim + (innerHeight - linjeLim) * 0.42;
+      let i = 0;
+      tider.forEach((t, n) => { if (t.getBoundingClientRect().top <= y) i = n; });
+      const r = tider[i].getBoundingClientRect();
+      tegnLinjen(i + Math.min(1, Math.max(0, (y - r.top) / r.height)), i);
+      under = tider.filter((t) => t.getBoundingClientRect().top <= linjeLim + 1).pop() || tider[0];
+      fargeLinjen(...farger(under));
+    }
+    if (!iDagen) { linja.style.removeProperty('--lf'); linja.style.removeProperty('--lk'); }
+    else if (fest()) farge();
+  }
+  let venter = false;
+  addEventListener('scroll', () => { if (!venter) { venter = true; requestAnimationFrame(() => { venter = false; rull(); }); } }, { passive: true });
+  addEventListener('resize', mal);
+  smal.addEventListener('change', () => { plasserLinjen(); mal(); });
+  rolig.addEventListener('change', () => { stoppet = rolig.matches; spill(); mal(); });
+
+  /* ---------------------------------------- De to sidene
+     Adressen bestemmer hvilken som vises: #funksjoner og de ni spørsmålene er funksjonssiden, alt annet er forsiden. */
+  const adresse = (navn) => (/^pris-[13]$/.test(navn) ? ['forsiden', 'priser'] : FELT.includes(navn) ? ['funksjoner', 'a-' + navn] : navn === 'funksjoner' ? ['funksjoner'] : navn === 'priser' || /^kl-\d{4}$/.test(navn) ? ['forsiden', navn] : ['forsiden']);
+  function hoydeTil(id) {
+    const el = id && document.getElementById(id);
+    if (!el) return 0;
+    const tid = el.closest('.tid');
+    return Math.max(0, tid && fest() ? dagTopp + tider.indexOf(tid) * hoyde : el.getBoundingClientRect().top + scrollY - (tid ? linjeLim : parseFloat(getComputedStyle(el).scrollMarginTop)));
+  }
+  const settPa = (y) => scrollTo({ top: y, behavior: 'instant' });
+  function vis(ny, sted, fraStart) {
+    const bytt = () => {
+      side = ny;
+      for (const n in sider) sider[n].hidden = n !== ny;
+      lukkMeny();
+      spill();
+      mal();
+      settPa(typeof sted === 'number' ? sted : hoydeTil(sted));
+      rull();
+      if (fraStart) return;
+      const overskrift = $$('h1,h2', (typeof sted === 'string' && document.getElementById(sted)) || sider[ny]).find((h) => h.offsetParent);
+      overskrift.tabIndex = -1;
+      overskrift.focus({ preventScroll: true });
+    };
+    if (!fraStart && document.startViewTransition && !rolig.matches) document.startViewTransition(bytt); else bytt();
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    lukkMeny();
+    const li = a.closest('.linja li');
+    // På toppen hopper filmen, som i en story. Nede i dagen ruller siden til klokkeslettet.
+    if (li && !linja.classList.contains('oppe')) { film.currentTime = START[+li.dataset.i] + 0.45; stoppet = false; spill(); return; }
+    const navn = a.hash.slice(1), [ny, sted] = adresse(navn);
+    // Husk hvor dere var, så tilbakeknappen fører dit, akkurat som mellom to vanlige sider.
+    if (ny !== side) { history.replaceState({ y: scrollY }, ''); location.hash = navn; return; }
+    if (!li) history.replaceState(null, '', a.hash);
+    scrollTo({ top: hoydeTil(sted), behavior: rolig.matches ? 'auto' : 'smooth' });
+  });
+  addEventListener('hashchange', () => {
+    const [ny, sted] = adresse(location.hash.slice(1));
+    if (ny !== side) vis(ny, history.state?.y ?? sted); else settPa(hoydeTil(sted));
+  });
+  dag.addEventListener('focusin', (e) => { const t = e.target.closest('.tid'); if (t && fest() && !t.classList.contains('aktiv') && e.target.matches(':focus-visible')) scrollTo({ top: dagTopp + tider.indexOf(t) * hoyde, behavior: 'smooth' }); });
+
+  /* ---------------------------------------- Filmen flytter linjen, klokken og fargen */
+  const store = $$('.stor3 span'), setninger = $$('.set3 span');
+  let filmNa = -1;
+  function ramme() {
+    requestAnimationFrame(ramme);
+    if (side !== 'forsiden' || scrollY >= dagTopp - linjeFast - 2) return;
+    const t = film.currentTime;
+    let i = 0;
+    START.forEach((s, n) => { if (t >= s - 0.01) i = n; });
+    const slutt = i + 1 < START.length ? START[i + 1] : LENGDE;
+    tegnLinjen(i + Math.min(1, (t - START[i]) / (slutt - START[i])), i);
+    if (i === filmNa) return;
+    filmNa = i;
+    reise.dataset.na = i;
+    reise.style.setProperty('--hf', FARGER[i][0]); reise.style.setProperty('--hk', FARGER[i][1]);
+    [store, setninger].forEach((r) => r.forEach((s, n) => s.classList.toggle('vis', n === i)));
+    fargMenyen();
+  }
+
+  /* På mobil teller klokken seg fram fra forrige klokkeslett når den kommer til syne. */
+  const telt = new IntersectionObserver((treff) => treff.forEach((x) => {
+    if (!x.isIntersecting || fest()) return;
+    telt.unobserve(x.target);
+    if (rolig.matches) return;
+    const i = tider.indexOf(x.target.closest('.tid')), slutt = minutter[i], fra = i ? minutter[i - 1] : slutt - 70, start = performance.now();
+    const gaa = (na) => { const f = myk((na - start) / 900); x.target.textContent = klokke(Math.round(fra + (slutt - fra) * f)); if (f < 1) requestAnimationFrame(gaa); };
+    requestAnimationFrame(gaa);
+  }), { threshold: 0.6 });
+  tider.forEach((t) => telt.observe($('.klokke', t)));
+
+  /* 07:10 Brevet spiller av når dere kommer til det, og igjen når dere trykker */
+  const brev = $('#scenebrev');
+  async function lesBrevet() { brev.dataset.trinn = 0; await vent(420); void brev.offsetWidth; brev.dataset.trinn = 2; }
+  new IntersectionObserver((t, o) => t.forEach((x) => { if (x.isIntersecting) { o.disconnect(); lesBrevet(); } }), { threshold: 0.45 }).observe($('.ark4', brev));
+  $('#ta-bilde').addEventListener('click', lesBrevet);
+
+  /* 10:20 Ønskelisten */
+  const mormor = $('#mormorsvar'), onsker = $$('.onske');
+  let runde = 0;
+  onsker.forEach((k) => k.addEventListener('click', async () => {
+    const nr = ++runde;
+    trykket(onsker, k);
+    mormor.innerHTML = prikker;
+    await vent(850);
+    if (nr === runde) mormor.textContent = k.dataset.svar;
+  }));
+
+  /* 16:00 Hvem henter? Svaret kommer rett over knappene, så siden står stille. */
+  const hentere = $$('#hentere button');
+  hentere.forEach((k) => k.addEventListener('click', () => {
+    trykket(hentere, k);
+    $('#hentertittel').textContent = k.dataset.navn + ' holt ab.';
+    $$('.hentetlf img').forEach((b) => b.classList.toggle('vis', b.dataset.navn === k.dataset.navn));
+    const pek = $('.hentetlf .pek');
+    pek.classList.remove('na'); void pek.offsetWidth; pek.classList.add('na');
+  }));
+
+  /* 16:40 Handlelisten */
+  const varer = $$('.vare');
+  varer.forEach((x) => x.addEventListener('click', () => {
+    x.setAttribute('aria-checked', x.getAttribute('aria-checked') !== 'true');
+    const igjen = varer.filter((y) => y.getAttribute('aria-checked') !== 'true').length;
+    $('#igjen').textContent = igjen ? 'Noch ' + igjen : 'Fertig';
+    $('#varetittel').textContent = !igjen ? 'Alles ist gekauft.' : varer[0].getAttribute('aria-checked') === 'true' ? 'Die Milch ist gekauft.' : 'Die Milch fehlt.';
+  }));
+
+  /* 17:30 Middagen */
+  const retter = $$('.retter button');
+  retter.forEach((k) => k.addEventListener('click', () => {
+    trykket(retter, k);
+    $('#rett').textContent = `Es gibt ${k.dataset.rett}.`;
+    $$('.foto img').forEach((b) => { if (b.dataset.b === k.dataset.b) b.loading = 'eager'; b.classList.toggle('vis', b.dataset.b === k.dataset.b); });
+  }));
+
+  /* 19:30 Leggerutinen. Når alt er gjort, blir det mørkt på rommet. */
+  const steg = $$('.steg button'), kveld = $('#kl-1930');
+  steg.forEach((s) => s.addEventListener('click', () => {
+    s.setAttribute('aria-checked', s.getAttribute('aria-checked') !== 'true');
+    const alt = steg.every((x) => x.getAttribute('aria-checked') === 'true');
+    $('#natta').innerHTML = alt ? 'Gute Nacht, <br>Ella.' : LENGST.natta;
+    $('.steg').classList.toggle('sover', alt);
+    kveld.style.setProperty('--f', alt ? '#2C2150' : '#E2D7F5');
+    kveld.style.setProperty('--k', alt ? '#F1EAFF' : '#33205E');
+    farge(); rull();
+  }));
+
+  /* ---------------------------------------- Start */
+  history.scrollRestoration = 'manual';
+  plasserLinjen();
+  const [forste, stedet] = adresse(location.hash.slice(1));
+  vis(forste, stedet, true);
+  // Skriften kan flytte litt på høydene. Da settes siden på plass igjen, men bare hvis dere ikke har begynt å rulle.
+  let rort = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((h) => addEventListener(h, () => { rort = true; }, { once: true, passive: true }));
+  const igjen = () => { maltBredde = 0; mal(); if (stedet && !rort) settPa(hoydeTil(stedet)); };
+  document.fonts?.ready.then(igjen);
+  addEventListener('load', igjen);
+  requestAnimationFrame(ramme);
+}
+</script>
+<script>
+{ const sp = document.querySelector('.sprak'); document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.sprak')) sp.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sp.open) { sp.open = false; sp.querySelector('summary').focus(); } });
+  document.querySelector('[data-meny]').addEventListener('click', () => { sp.open = false; }); }
+</script>
+</body>
+</html>
