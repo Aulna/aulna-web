@@ -97,12 +97,6 @@ h1,h2,.lead{text-wrap:balance}
 .pcard .eyebrow{color:var(--blue)}
 .pcard h2{margin-top:12px;font-size:28px;line-height:1.12;font-weight:600;letter-spacing:-.7px}
 .pcard .sub{margin-top:10px;font-size:15.5px;font-weight:300;color:var(--ink2)}
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
-.price{border-radius:20px;padding:18px 16px 16px;background:#FFFFFF;border:1px solid #D3DAF8}
-.price.best{border:2px solid var(--blue);padding:17px 15px 15px}
-.price p{font-size:14px;opacity:.78}
-.price strong{display:block;margin-top:6px;font-size:28px;line-height:1;font-weight:600;letter-spacing:-.6px}
-.price small{display:block;margin-top:8px;font-size:13.5px;opacity:.78}
 .cmp{margin-top:22px;border-radius:22px;background:#FFFFFF;color:var(--ink);overflow:hidden}
 .cmp table{width:100%;border-collapse:collapse;font-size:14.5px}
 .cmp th{padding:16px 4px 10px;font-size:11.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);text-align:center}
@@ -116,6 +110,26 @@ h1,h2,.lead{text-wrap:balance}
 .no{color:#9AA3BA;font-size:20px;line-height:1}
 .fine{margin-top:18px;font-size:13.5px;color:var(--ink3)}
 .cap{position:absolute;left:-9999px}
+
+/* Pris 1: to kort. Hvitt er gratis, vin er Premium og har mest. */
+.pwrap{max-width:1132px;margin:0 auto;padding:0 16px}
+.pwrap h2{padding:0 8px;font-size:clamp(34px,10vw,40px);line-height:1.05;font-weight:600;letter-spacing:-1.3px;text-wrap:balance}
+.pkort{display:grid;gap:14px;margin-top:26px}
+.pc{padding:28px 24px;border-radius:30px;background:#FFFFFF;border:1px solid var(--line)}
+.pc.vin{color:#FFF3E3;border-color:transparent;background:linear-gradient(#45203A,#5E2E47 46%,#6A3550)}
+.pn{display:flex;align-items:center;gap:9px;font-size:21px;line-height:1.2;font-weight:600}
+.pc>svg{display:block;margin-bottom:10px}
+.pk1{font-size:76px;line-height:1;font-weight:300;letter-spacing:-.05em;margin-left:-.03em;white-space:nowrap}
+.pn+.pk1{margin-top:14px}
+h3.pk1{font-size:min(64px,16vw)}
+.po{margin-top:8px;font-size:17px;line-height:1.4}
+.pa{margin-top:22px;font-size:17.5px;font-weight:600}
+.pc ul{list-style:none;margin:18px 0 0;padding:0}
+.pc.vin ul{margin-top:6px}
+.pc li{display:flex;gap:11px;padding:7px 0;font-size:17.5px;line-height:1.35}
+.pc li span{text-wrap:balance}
+.pc li svg{flex:none;margin-top:2px;opacity:.75}
+.pwrap .fine{margin-top:22px;padding:0 8px;max-width:50em;font-size:15px;line-height:1.5;color:var(--ink2);text-wrap:pretty}
 
 /* Trygt */
 .trust{padding:4px 0 60px}
@@ -161,16 +175,29 @@ footer .copy{margin-top:6px;font-size:13.5px;color:var(--ink3)}
   .pcard{max-width:1132px;margin:0 auto;padding:64px 72px 56px;text-align:center}
   .pcard>div:first-child{max-width:680px;margin:0 auto}
   .pcard h2{font-size:40px;letter-spacing:-1px}
-  .prices{max-width:520px;margin:28px auto 0;text-align:left}
   .cmp{max-width:880px;margin:40px auto 0;text-align:left}
   .cmp table{font-size:15.5px}
   .cmp td{padding:13px 10px}
   .cmp td.v{width:110px;font-size:14.5px;white-space:nowrap}
   .cmp th{padding:18px 10px 12px;font-size:12px}
   .cmp th:first-child,.cmp td:first-child{padding-left:22px}
+  .pwrap{padding:0 24px}
+  .pwrap h2{padding:0;font-size:56px;letter-spacing:-2px}
+  .pkort{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;margin-top:36px}
+  .pc{padding:38px 38px 36px}
+  .pk1{font-size:92px}
+  h3.pk1{font-size:76px}
+  .pc li{font-size:18px}
+  .pwrap .fine{padding:0;margin-top:28px;font-size:15.5px}
   .trust{padding-bottom:96px}
   footer{padding:80px 0 44px}
   footer h2{font-size:34px}
+}
+@media (min-width:1160px){
+  .pkort{grid-template-columns:372px minmax(0,1fr)}
+  .pc.vin ul{display:grid;grid-template-columns:repeat(2,auto);grid-template-rows:repeat(4,auto);grid-auto-flow:column;justify-content:space-between;gap:0 18px;white-space:nowrap}
+  .pc.vin li{font-size:17px}
+  .pc.vin li span{text-wrap:nowrap}
 }
 
 .sec{padding:72px 0 8px}
