@@ -836,7 +836,11 @@ main,.alle6{--kant:40px}.alle6{--side:var(--kant);--kb:#241A1C}
   .qr{display:flex;align-items:center;gap:18px;font-size:17px;line-height:1.4}
   .qr p{max-width:10em;text-wrap:balance}
   .qrk{flex:none;width:132px;height:132px;border-radius:18px;background:#fff;color:#34141F;overflow:hidden}
-  .qrk svg{display:block;width:100%;height:100%}}
+  .qrk svg{display:block;width:100%;height:100%}
+  /* Knappen og koden står over hverandre, så lenkene alltid får plass ved siden av */
+  .bunn:has(.qr){display:grid;grid-template-columns:auto 1fr;align-content:start;gap:26px 60px}
+  .bunn:has(.qr) .play{justify-self:start}
+  .bunn:has(.qr) .lenker{grid-area:1/2/3/3;justify-self:end;align-content:start}}
 
 /* Telefonen på toppen er like stor og står på samme sted på begge sidene, så bare klokka og ordene skifter når man bytter */
 @media (min-width:680px) and (max-width:899px){
