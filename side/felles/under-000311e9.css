@@ -769,7 +769,7 @@ main,.alle6{--kant:40px}.alle6{--side:var(--kant);--kb:#241A1C}
 .film .mob6{--b:var(--fb)}
 .sk6 video{display:block;width:100%;height:auto}
 .ting>.mob6{--b:min(330px,82vw);margin-inline:auto}
-.hentetlf img{position:absolute;left:0;top:0;opacity:0;transition:opacity .28s}.hentetlf img.vis{opacity:1}
+.hentetlf img{position:absolute;left:0;top:0;opacity:0;transition:opacity .28s}.hentetlf img.vis{opacity:1}.hentetlf:has(img:nth-of-type(2).vis) .pek{top:53.1%!important}
 .pekrom{position:absolute;left:0;top:0;width:100%;aspect-ratio:900/1948;pointer-events:none}
 
 /* Ingen bokstaver under 14 punkt, og boblen er like høy mens mormor skriver */
