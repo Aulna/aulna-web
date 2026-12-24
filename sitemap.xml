@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://aulna.com/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://aulna.com/de/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://aulna.com/es/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://aulna.com/sv/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://aulna.com/da/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://aulna.com/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://aulna.com/de/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://aulna.com/es/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://aulna.com/sv/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://aulna.com/da/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://aulna.com/how-it-works/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://aulna.com/family-calendar/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://aulna.com/family-display-or-app/</loc><lastmod>2026-12-24</lastmod></url>
@@ -13,4 +13,7 @@
 <url><loc>https://aulna.com/wish-list/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://aulna.com/privacy/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://aulna.com/delete-account/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://aulna.com/who-is-picking-up/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://aulna.com/two-homes/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://aulna.com/about/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
