@@ -157,4 +157,9 @@ document.querySelectorAll('.eg').forEach((E) => {
 
   const film = document.querySelector('.eget8 video');
   new IntersectionObserver(([e]) => { if (!film.offsetWidth || rolig) return; if (e.isIntersecting) film.play().catch(() => {}); else film.pause(); }, { threshold: 0.35 }).observe(film);
+
+  // Filmen med lyd starter bare når noen trykker på den.
+  const kino = document.querySelector('.kino8 video'), spill = document.querySelector('.spill8');
+  spill.addEventListener('click', () => { spill.hidden = true; kino.controls = true; kino.focus({ preventScroll: true }); kino.play().catch(() => {}); });
+  kino.addEventListener('ended', () => { kino.controls = false; kino.load(); spill.hidden = false; });
 }

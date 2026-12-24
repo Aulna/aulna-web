@@ -873,11 +873,6 @@ main,.alle6{--kant:40px}.alle6{--side:var(--kant);--kb:#241A1C}
 .styr.liten,.veier{text-wrap:balance}
 @media (min-width:1280px){.kort7{grid-template-columns:372px minmax(0,1fr)}.vink7 .li7{column-gap:12px}}
 @media (max-width:359px){.bunn a{line-height:1.25}.bunn{font-size:15px}}
-/* Tysk, spansk, svensk og dansk: kortere bunn, og lange ord får dele seg på smale skjermer */
-.kortbunn .lenker{justify-content:flex-start;grid-template-rows:repeat(4,auto)}
-@media (min-width:680px){.kortbunn .lenker{grid-template-rows:repeat(3,auto)}}
-@media (max-width:350px){html[lang=es] .topp{font-size:13px}html[lang=es] .topp .hent{padding:0 8px}html[lang=es] .topp nav{gap:6px}}
-@media (max-width:350px){.imorgen li{gap:12px}.imorgen .tynn{font-size:22px;width:2.8em;flex:none}.imorgen b{font-size:18px}}
 
 .sprak{position:relative;display:inline-flex!important}
 .sprak summary{display:inline-flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
@@ -1234,3 +1229,15 @@ main,.alle6{--kant:40px}.alle6{--side:var(--kant);--kb:#241A1C}
 .snart8{margin-top:14px;font-weight:600;font-size:clamp(17px,1.5vw,20px)}
 .felt8.stor6 :is(.fl8,.mob8){border-color:#5A4F54}
 @media (min-width:1000px){.felt8.stor6{grid-template-columns:minmax(0,.78fr) minmax(0,1fr)}}
+
+/* Filmen med lyd. Bakgrunnen i filmen er den samme som i feltet, så telefonen står rett på siden. */
+.film8 .under2{margin-top:20px;max-width:24em;font-size:clamp(18px,1.6vw,22px);line-height:1.45;text-wrap:pretty}
+.film8 .kino8{position:relative;width:min(100%,400px);margin:clamp(28px,4vw,44px) auto 0;aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#FFD3A8}
+.film8 video{display:block;width:100%;height:100%;object-fit:cover}
+.spill8{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;color:#FFD3A8;cursor:pointer;display:grid;place-items:center}
+.spill8 svg{box-sizing:content-box;padding:27px;border-radius:50%;background:#4B260E;box-shadow:0 14px 34px -10px rgba(75,38,14,.7);transition:transform .2s}
+.spill8:hover svg{transform:scale(1.06)}.spill8:focus-visible{outline:3px solid #4B260E;outline-offset:-6px;border-radius:34px}.spill8[hidden]{display:none}
+@media (min-width:900px){
+  .film8 .uin{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(36px,6vw,110px);align-items:center}
+  .film8 .kino8{width:min(34vw,400px,calc(86svh*.5625));margin:0 clamp(0px,5vw,80px) 0 0}
+}
