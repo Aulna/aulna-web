@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Aulna</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#CDE6EE">
+<link rel="icon" href="/img/icon-192.png" type="image/png">
+<link rel="preload" href="/font/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/familjen-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Outfit;font-weight:200 600;font-display:swap;src:url(/font/outfit.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(/font/familjen-700.woff2) format("woff2")}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;min-height:100vh;min-height:100svh;background:#CDE6EE;color:#12323E;font:400 19px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:24px clamp(20px,6vw,64px) 40px}
+.merke{display:flex;align-items:center;gap:10px;font:700 22px "Familjen Grotesk",Outfit,sans-serif;letter-spacing:-.5px}
+.merke svg{width:34px;height:34px}
+main{max-width:620px;padding-top:clamp(56px,14vh,140px)}
+h1{margin:0;font:700 clamp(40px,10.5vw,68px)/.98 "Familjen Grotesk",Outfit,sans-serif;letter-spacing:-.04em;text-wrap:balance;overflow-wrap:break-word}
+p{margin:20px 0 0;max-width:27em;text-wrap:pretty}
+.knapp{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:32px;padding:14px 32px;border-radius:99px;background:#12323E;color:#fff;font-size:19px;font-weight:500;text-align:center;text-decoration:none}
+.liten{font-size:17px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+@media(min-width:560px){.knapp{display:inline-flex}}
+</style>
+</head>
+<body>
+<div class="merke"><svg viewBox="0 0 1024 1024" width="40" height="40" style="border-radius:10px;flex:none" aria-hidden="true"><rect width="1024" height="1024" fill="#76384D"></rect><g transform="translate(512 504) scale(1.25) translate(-512 -504)"><path d="M350 430 L512 296 L674 430 V662 A50 50 0 0 1 624 712 H400 A50 50 0 0 1 350 662 Z" fill="#FFF3E3" stroke="#FFF3E3" stroke-width="58" stroke-linejoin="round"></path><path d="M284 484 L512 296 L740 484" fill="none" stroke="#FFF3E3" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"></path><path d="M0 52 C-40 24 -58 4 -58 -20 C-58 -39 -44 -52 -26 -52 C-14 -52 -5 -45 0 -35 C5 -45 14 -52 26 -52 C44 -52 58 -39 58 -20 C58 4 40 24 0 52 Z" transform="translate(512 578) scale(1.45)" fill="#76384D"></path></g></svg><span>Aulna</span></div>
+<main>
+<h1 id="h">Sign-in didn’t finish</h1>
+<p id="p">Go back to Aulna and try again.</p>
+<div id="tilbake"><a class="knapp" id="k" href="aulna://logg-inn?error=avbrutt">Back to Aulna</a><p class="liten" id="l">Button not working? Close this page and open Aulna yourself.</p></div>
+</main>
+<script>
+(function () {
+  var T = {"en": ["That took a little too long", "The sign-in page was open for too long, so it closed to keep your account safe. Go back to Aulna and try again.", "Sign-in didn’t finish", "Go back to Aulna and try again.", "Back to Aulna", "Button not working? Close this page and open Aulna yourself."], "nb": ["Innloggingen tok for lang tid", "Siden sto åpen for lenge, og da stopper innloggingen for sikkerhets skyld. Gå tilbake til Aulna og prøv en gang til.", "Innloggingen ble ikke fullført", "Gå tilbake til Aulna og prøv en gang til.", "Tilbake til Aulna", "Virker ikke knappen? Lukk denne siden og åpne Aulna selv."], "de": ["Die Anmeldung hat zu lange gedauert", "Die Seite war zu lange offen, deshalb wurde die Anmeldung zur Sicherheit beendet. Geh zurück zu Aulna und versuch es noch einmal.", "Die Anmeldung wurde nicht abgeschlossen", "Geh zurück zu Aulna und versuch es noch einmal.", "Zurück zu Aulna", "Klappt der Knopf nicht? Schließ diese Seite und öffne Aulna selbst."], "es": ["El inicio de sesión tardó demasiado", "La página estuvo abierta demasiado tiempo y el inicio de sesión se detuvo por seguridad. Vuelve a Aulna e inténtalo otra vez.", "No se completó el inicio de sesión", "Vuelve a Aulna e inténtalo otra vez.", "Volver a Aulna", "¿No funciona el botón? Cierra esta página y abre Aulna."], "fr": ["La connexion a pris trop de temps", "La page est restée ouverte trop longtemps et la connexion s’est arrêtée par sécurité. Retourne dans Aulna et réessaie.", "La connexion n’a pas abouti", "Retourne dans Aulna et réessaie.", "Retour à Aulna", "Le bouton ne marche pas ? Ferme cette page et ouvre Aulna."], "sv": ["Inloggningen tog för lång tid", "Sidan var öppen för länge och då stoppas inloggningen för säkerhets skull. Gå tillbaka till Aulna och försök igen.", "Inloggningen blev inte klar", "Gå tillbaka till Aulna och försök igen.", "Tillbaka till Aulna", "Fungerar inte knappen? Stäng sidan och öppna Aulna själv."], "da": ["Login tog for lang tid", "Siden stod åben for længe, og så stopper login for en sikkerheds skyld. Gå tilbage til Aulna, og prøv igen.", "Login blev ikke gennemført", "Gå tilbage til Aulna, og prøv igen.", "Tilbage til Aulna", "Virker knappen ikke? Luk siden, og åbn selv Aulna."], "nl": ["Inloggen duurde te lang", "De pagina stond te lang open en dan stopt het inloggen voor de veiligheid. Ga terug naar Aulna en probeer het opnieuw.", "Inloggen is niet gelukt", "Ga terug naar Aulna en probeer het opnieuw.", "Terug naar Aulna", "Werkt de knop niet? Sluit deze pagina en open Aulna zelf."]};
+  var ua = navigator.userAgent, id = function (x) { return document.getElementById(x); };
+  var l = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  if (l === 'no' || l === 'nn') l = 'nb';
+  if (!T.hasOwnProperty(l)) l = 'en';
+  var t = T[l], sent = /expired/i.test(location.search) ? 0 : 2;
+  document.documentElement.lang = l;
+  id('h').textContent = t[sent];
+  id('p').textContent = t[sent + 1];
+  id('k').textContent = t[4];
+  id('l').textContent = t[5];
+  document.title = t[sent] + ' | Aulna';
+  // Appen finnes bare på telefon og nettbrett. En iPad utgir seg for å være en Mac.
+  if (!/Android|iPhone|iPad/i.test(ua) && !(/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) id('tilbake').hidden = true;
+})();
+</script>
+</body>
+</html>
